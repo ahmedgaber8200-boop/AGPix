@@ -996,7 +996,7 @@ $("pjgo").onclick=async()=>{if(editing)return saveEdit();if(!file&&!lk)return pm
 (()=>{
 // ===== إعدادات Firebase (تسجيل الدخول بـ Google) — تُملأ عند النشر على دومينك الخاص =====
 const FIREBASE_CONFIG={apiKey:"AIzaSyC-lMAjfWjj5qWpsRaa-sTIDle-28a2nbI",authDomain:"ag-pix.firebaseapp.com",projectId:"ag-pix",storageBucket:"ag-pix.firebasestorage.app",messagingSenderId:"927273895391",appId:"1:927273895391:web:ee62258c88f51baeccb06a",measurementId:"G-H3NJ58W8MG"};          // مثال: {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}
-const ADMIN_EMAILS=(window.__FBADMIN||[]).map(e=>e.toLowerCase()); // بريد الأدمن لحذف أي مشروع
+const ADMIN_EMAILS=["ahmedgaber8200@gmail.com"]; // بريد الأدمن لحذف أي مشروع
 // قواعد Firestore المقترحة: انظر الشرح المرفق في المحادثة.
 const $=id=>document.getElementById(id);
 const am=t=>$("amm").textContent=t;
