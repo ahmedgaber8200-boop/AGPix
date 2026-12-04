@@ -142,7 +142,7 @@ nav a{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6p
 .ytc{background:#000}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f2b01e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AG Pix"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
 <div class="wrap">
 <header>
@@ -1079,5 +1079,5 @@ $("mgf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!
 })();
 render();
 </script>
-</body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}</script></body>
 </html>

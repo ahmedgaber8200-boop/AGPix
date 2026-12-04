@@ -1,0 +1,31 @@
+{
+  "name": "AG Pix - صانع الكولاج",
+  "short_name": "AG Pix",
+  "description": "صانع الكولاج والصور - AG Pix",
+  "start_url": "/AGPix/",
+  "scope": "/AGPix/",
+  "display": "standalone",
+  "background_color": "#f3ece0",
+  "theme_color": "#f2b01e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
