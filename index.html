@@ -994,6 +994,7 @@ $("pjgo").onclick=async()=>{if(editing)return saveEdit();if(!file&&!lk)return pm
  }catch(e){pm("تعذر النشر"+(e&&e.code?" ("+e.code+")":"")+(e&&e.message=="storage"?" — الفيديو يحتاج تفعيل Cloud Storage في Firebase.":" — جرّب ملفًا أصغر."))}};
 })();
 (()=>{
+<script>window.__FBCFG={apiKey:"AIzaSyC-lMAjfWjj5qWpsRaa-sTIDle-28a2nbI",authDomain:"ag-pix.firebaseapp.com",projectId:"ag-pix",storageBucket:"ag-pix.firebasestorage.app",messagingSenderId:"927273895391",appId:"1:927273895391:web:ee62258c88f51baeccb06a",measurementId:"G-H3NJ58W8MG"}; window.__FBADMIN=[];</script>
 // ===== إعدادات Firebase (تسجيل الدخول بـ Google) — تُملأ عند النشر على دومينك الخاص =====
 const FIREBASE_CONFIG=window.__FBCFG||null;          // مثال: {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}
 const ADMIN_EMAILS=(window.__FBADMIN||[]).map(e=>e.toLowerCase()); // بريد الأدمن لحذف أي مشروع
@@ -1007,7 +1008,7 @@ function paint(){const b=$("authb"),u=FB&&FB.user;b.textContent="";
  else if(u){b.textContent=(u.name||"؟").trim().slice(0,1);b.style.fontWeight="700";b.style.fontSize="18px";b.title=u.name||"حسابي"}
  else{b.innerHTML='<svg class="ic" style="stroke:#fff" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>';b.title="تسجيل الدخول"}}
 function openAm(msgT){am("");const u=FB&&FB.user;
- if(!live){$("amt").textContent="تسجيل الدخول بـ Google";$("amb").textContent="هذه الميزة تعمل في النسخة المنشورة على موقعك الخاص (Hostinger) بعد ربطها بحساب Firebase. داخل صفحة المعاينة هذه غير متاحة.";$("amgo").hidden=true}
+ if(!live){$("amt").textContent="تسجيل الدخول بـ Google";$("amb").textContent="سجّل بحساب Google لاستخدام خدمات الموقع.";$("amgo").hidden=true}
  else if(u){$("amt").textContent=u.name||"حسابي";$("amb").textContent=u.email+(FB.isAdmin?" · أدمن":"");$("amgo").hidden=false;$("amgo").textContent="تسجيل الخروج"}
  else{$("amt").textContent="تسجيل الدخول";$("amb").textContent=msgT||"سجّل بحساب Gmail لاستخدام خدمات الموقع وحفظ لوحاتك على أي جهاز.";$("amgo").hidden=false;$("amgo").textContent="المتابعة بحساب Google"}
  $("am").hidden=false}
