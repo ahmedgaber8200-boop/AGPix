@@ -2221,6 +2221,13 @@ function agToSVG(P,w,h,fill){
       var inward=(sx<=32&&dx>0)||(sx>=window.innerWidth-32&&dx<0);
       if(inward&&Math.abs(dx)>=70&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<900)goBack();
     },{passive:true});
+    /* سحب لتحت من أول الصفحة = تحديث بيانات الإحصائيات بدون إعادة تحميل الموقع */
+    var py=0,px=0,pl=false,busy=false;
+    box.addEventListener("touchstart",function(e){if(e.touches.length!==1){pl=false;return}pl=box.scrollTop<=0;py=e.touches[0].clientY;px=e.touches[0].clientX},{passive:true});
+    box.addEventListener("touchend",function(e){
+      if(!pl)return;pl=false;var t=e.changedTouches[0];
+      if(page==="stats"&&!busy&&t.clientY-py>100&&Math.abs(t.clientX-px)<60){busy=true;renderStats().then(function(){toast("تم التحديث ✓")}).finally(function(){busy=false})}
+    },{passive:true});
     /* زر/إيماءة الرجوع بتاعة الموبايل نفسه */
     window.addEventListener("popstate",function(){
       if(closing){closing=false;return}
@@ -2338,12 +2345,13 @@ function agToSVG(P,w,h,fill){
       var now=Date.now(),day=864e5,total=users.length,n7=users.filter(function(u){return now-(u.createdAt||0)<7*day}).length,a24=users.filter(function(u){return now-(u.lastLogin||0)<day}).length;
       var posts=0;try{posts=items.filter(function(i){return i.p}).length}catch(_){}
       var sbox=function(n,l,c){return '<div class="agx-stat" style="background:'+c+'"><b>'+n+'</b><span>'+l+'</span></div>'};
-      var h='<div class="card"><b>📊 إحصائيات AG Pix</b><p class="agx-mut">دي بتظهر لك انت بس.</p><div class="agx-stats">'+sbox(total,"إجمالي المستخدمين","#FFF3D6")+sbox(n7,"جدد آخر 7 أيام","#E6F4FF")+sbox(a24,"دخلوا آخر 24 ساعة","#E7F8E9")+sbox(fbs.length,"رسائل وشكاوي","#FDE8EC")+'</div>'+
+      var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>📊 إحصائيات AG Pix</b><button class="ghost" id="agStRef">🔄 تحديث</button></div><p class="agx-mut">دي بتظهر لك انت بس.</p><div class="agx-stats">'+sbox(total,"إجمالي المستخدمين","#FFF3D6")+sbox(n7,"جدد آخر 7 أيام","#E6F4FF")+sbox(a24,"دخلوا آخر 24 ساعة","#E7F8E9")+sbox(fbs.length,"رسائل وشكاوي","#FDE8EC")+'</div>'+
         '<p class="agx-mut" style="margin-top:10px">المنشورات الظاهرة: '+posts+' — المستخدم بيتحسب من أول مرة يسجّل فيها دخول بعد التحديث.</p></div>';
       h+='<div class="card"><b>📩 الرسائل والشكاوي ('+fbs.length+')</b><div id="agFbList">'+(fbs.length?fbs.map(function(f){return '<div class="agx-row" data-id="'+esc(f.id)+'"><div style="flex:1;min-width:0"><b>'+esc(f.type)+'</b> — '+esc(f.name||"")+' <small dir="ltr" class="agx-mut">'+esc(f.email||"")+'</small>'+(f.phone?'<br><small dir="ltr">📞 '+esc(f.phone)+'</small>':'')+'<p>'+esc(f.text)+'</p><small class="agx-mut">'+new Date(f.ts||0).toLocaleString("ar-EG")+'</small><div class="agx-replyslot">'+replyHtml(f)+'</div><div class="agx-acts"><button class="agx-rp">↩ '+(f.reply?"تعديل الرد":"رد")+'</button>'+(waNum(f.phone)?'<a href="https://wa.me/'+waNum(f.phone)+'" target="_blank" rel="noopener">💬 واتساب</a>':"")+(f.email?'<a href="mailto:'+esc(encodeURIComponent(f.email).replace("%40","@"))+'?subject='+encodeURIComponent("رد من AG Pix")+'" target="_blank" rel="noopener">✉️ إيميل</a>':"")+'</div><div class="agx-rbox" hidden><textarea rows="3" maxlength="1000" placeholder="اكتب ردك هنا…">'+esc(f.reply||"")+'</textarea><button class="primary agx-rsend">إرسال الرد</button><p class="agx-mut agx-rmsg"></p></div></div><button class="agx-del" title="حذف">🗑</button></div>'}).join(""):'<p class="agx-mut">مفيش رسائل لسه.</p>')+'</div></div>';
       h+='<div class="card"><b>👥 آخر المستخدمين</b>'+users.slice(0,50).map(function(u){return '<div class="agx-row"><div style="flex:1;min-width:0"><b>'+esc(u.customName||u.name||"—")+'</b> <small dir="ltr" class="agx-mut">'+esc(u.email||"")+'</small><br><small class="agx-mut">انضم: '+(u.createdAt?new Date(u.createdAt).toLocaleDateString("ar-EG"):"—")+'</small></div></div>'}).join("")+'</div>';
       body.innerHTML=h;
       body.querySelectorAll("#agFbList .agx-del").forEach(function(b){b.onclick=async function(){var row=b.closest(".agx-row");if(!confirm("حذف الرسالة دي؟"))return;try{await fs.collection("feedback").doc(row.dataset.id).delete();row.remove()}catch(e){toast("تعذر الحذف ("+(e&&e.code||"خطأ")+")")}}});
+      $("agStRef").onclick=function(){renderStats()};
       body.querySelectorAll("#agFbList .agx-rp").forEach(function(b){b.onclick=function(){var bx=b.closest(".agx-row").querySelector(".agx-rbox");bx.hidden=!bx.hidden;if(!bx.hidden)bx.querySelector("textarea").focus()}});
       body.querySelectorAll("#agFbList .agx-rsend").forEach(function(b){b.onclick=function(){sendReply(b.closest(".agx-row"),b)}});
     }catch(e){body.innerHTML='<div class="card"><b>تعذر تحميل الإحصائيات</b><p class="agx-mut">('+esc(e&&e.code||"خطأ")+') — تأكد من نشر قواعد Firestore الجديدة.</p></div>'}
