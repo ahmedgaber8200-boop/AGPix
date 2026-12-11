@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahmedgaber8200-boop.github.io/AGPix/sitemap.xml
+Sitemap: https://agpixls.com/sitemap.xml
