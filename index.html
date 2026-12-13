@@ -1031,7 +1031,7 @@ let planOn=false;
 function drawPlan(x,wv){const q=wv.getBoundingClientRect(),r=cv.getBoundingClientRect(),k=r.width/cv.width*ps,L0=r.left-q.left,T0=r.top-q.top,W=r.width,Hh=r.height,o=sel&&L.includes(sel)?sel:null,moving=G&&["move","handle","pinch"].includes(G.m);
  const ln=(a,b,c,d,col,w,dash)=>{x.beginPath();x.setLineDash(dash||[]);x.strokeStyle=col;x.lineWidth=w;x.moveTo(a,b);x.lineTo(c,d);x.stroke()};x.save();
  if(planOn){for(let i=1;i<6;i++){const c=i==3?"rgba(242,176,30,.9)":"rgba(120,120,120,.55)";ln(L0+W*i/6,T0,L0+W*i/6,T0+Hh,c,1);ln(L0,T0+Hh*i/6,L0+W,T0+Hh*i/6,c,1)}}
- if(o&&(moving||planOn)){const cx=L0+o.x*k,cy=T0+o.y*k,deg=o.r*180/Math.PI,off=deg-Math.round(deg/90)*90,ok=Math.abs(off)<.5,col=ok?"#22c55e":"#ff8a1f";
+ if(o&&planOn){const cx=L0+o.x*k,cy=T0+o.y*k,deg=o.r*180/Math.PI,off=deg-Math.round(deg/90)*90,ok=Math.abs(off)<.5,col=ok?"#22c55e":"#ff8a1f";
   ln(L0,cy,L0+W,cy,Math.abs(cy-T0-Hh/2)<1.5?"#22c55e":"#14b8a6",1,[6,4]);ln(cx,T0,cx,T0+Hh,Math.abs(cx-L0-W/2)<1.5?"#22c55e":"#14b8a6",1,[6,4]);
   if(!ok){const R=Math.max(W,Hh),co=Math.cos(o.r)*R,si=Math.sin(o.r)*R;ln(cx-co,cy-si,cx+co,cy+si,col,1.4);ln(cx+si,cy-co,cx-si,cy+co,col,1.4)}
   const edges=e=>{const[a,b]=box(e),turn=Math.abs(Math.sin(e.r))>.7,w=turn?b:a,h=turn?a:b;return[[e.x-w/2,e.x,e.x+w/2],[e.y-h/2,e.y,e.y+h/2]]},m=edges(o),near=1.5/k;
@@ -1058,8 +1058,8 @@ const clr=()=>{GD={x:[],y:[],rot:false,sl:false,sz:[]}};
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}};
 function aabb(o){const[bw,bh]=box(o),c=Math.abs(Math.cos(o.r)),s=Math.abs(Math.sin(o.r)),w=bw*c+bh*s,h=bw*s+bh*c;return{l:o.x-w/2,r:o.x+w/2,t:o.y-h/2,b:o.y+h/2}}
 function targets(o){const X=[[0,"e"],[DW/2,"c"],[DW,"e"]],Y=[[0,"e"],[DH/2,"c"],[DH,"e"]];L.forEach(q=>{if(q===o)return;const a=aabb(q);X.push([a.l,"e"],[q.x,"c"],[a.r,"e"]);Y.push([a.t,"e"],[q.y,"c"],[a.b,"e"])});return{X,Y}}
-let magnet=false;
-function snapMove(o){if(!magnet){GD.x=[];GD.y=[];return}const n=U()*8,T=targets(o);
+let magnet=true;
+function snapMove(o){if(!magnet){GD.x=[];GD.y=[];return}const n=U()*3.5,T=targets(o);
  const pick=(vs,tg)=>{let b=null;for(const v of vs)for(const[t]of tg){const d=t-v;if(Math.abs(d)<n&&(!b||Math.abs(d)<Math.abs(b)))b=d}return b};
  let a=aabb(o);const dx=pick([a.l,o.x,a.r],T.X);if(dx!=null)o.x+=dx;const dy=pick([a.t,o.y,a.b],T.Y);if(dy!=null)o.y+=dy;
  a=aabb(o);const e=U()*.6;GD.x=T.X.filter(([t])=>[a.l,o.x,a.r].some(v=>Math.abs(v-t)<e));GD.y=T.Y.filter(([t])=>[a.t,o.y,a.b].some(v=>Math.abs(v-t)<e))}
@@ -1067,14 +1067,14 @@ function snapSize(o,h){const had=GD.sz&&GD.sz.length;GD.sz=[];if(o.t!="p")return
  for(const q of L){if(q===o||q.t!="p")continue;const[qw,qh]=box(q);if(!hm){const d=Math.abs(qw-bw);if(d<n&&(!best||d<best.d))best={d,k:"w",v:qw}}if(!wm){const d=Math.abs(qh-bh);if(d<n&&(!best||d<best.d))best={d,k:"h",v:qh}}}
  if(best){if(best.k=="w"){const nw=Math.max(40,best.v-f2);if(uni)o.h=Math.max(40,o.h*nw/o.w);o.w=nw}else{const nh=Math.max(40,best.v-f2);if(uni)o.w=Math.max(40,o.w*nh/o.h);o.h=nh}}
  [bw,bh]=box(o);for(const q of L){if(q===o||q.t!="p")continue;const[qw,qh]=box(q),ew=Math.abs(qw-bw)<.6,eh=Math.abs(qh-bh)<.6;if(ew||eh)GD.sz.push({q,ew,eh})}if(GD.sz.length&&!had)buzz()}
-function snapRot(r){if(!magnet){const q=Math.PI/2,n=Math.round(r/q)*q;return Math.abs(r-n)<.017?n:r}const q=Math.PI/2,nr=Math.round(r/q)*q,on=Math.abs(r-nr)<3.2*Math.PI/180;if(on&&!GD.rot)buzz();GD.rot=on;return on?nr:r}
+function snapRot(r){{const q=Math.PI/2,n=Math.round(r/q)*q;return Math.abs(r-n)<.026?n:r}const q=Math.PI/2,nr=Math.round(r/q)*q,on=Math.abs(r-nr)<3.2*Math.PI/180;if(on&&!GD.rot)buzz();GD.rot=on;return on?nr:r}
 function snapSide(o,h){GD.x=[];GD.y=[];if(o.t!="p"||o.r==null)return;const ca=Math.abs(Math.cos(o.r)),sa=Math.abs(Math.sin(o.r));if(ca>.002&&sa>.002)return;
  const sw=ca<.5,wx=(h=="l"||h=="r")!=sw,T=targets(o),tg=wx?T.X:T.Y,c=wx?o.x:o.y,n=U()*8,loc=(h=="l"||h=="r")?o.w:o.h;let half=loc/2+o.fw,best=null;
  for(const[t]of tg)for(const ed of[c-half,c+half]){const d=Math.abs(ed-t);if(d<n&&(!best||d<best.d))best={d,t}}
  if(best){half=Math.abs(best.t-c);const v=Math.min(2600,Math.max(40,2*(half-o.fw)));if(h=="l"||h=="r")o.w=v;else o.h=v;half=v/2+o.fw}
  const e=U()*.6;(wx?GD.x:GD.y).push(...tg.filter(([t])=>Math.abs(c-half-t)<e||Math.abs(c+half-t)<e))}
 function drawGD(x){if(!sel||!L.includes(sel))return;const k=1/cssS(),TEAL="#3fe0c5",GRN="#22c55e";
- if(GD.x.length||GD.y.length||GD.rot){x.save();x.lineWidth=1.6*k;
+ if(GD.x.length||GD.y.length||GD.rot){x.save();x.lineWidth=1*k;
   const ln=(a,b,c,d,dash,col)=>{x.beginPath();x.setLineDash(dash?[7*k,5*k]:[]);x.strokeStyle=col;x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
   GD.x.forEach(([v,t])=>ln(v*ps,0,v*ps,cv.height,t!="c",TEAL));GD.y.forEach(([v,t])=>ln(0,v*ps,cv.width,v*ps,t!="c",TEAL));
   if(GD.rot){ln(0,sel.y*ps,cv.width,sel.y*ps,false,GRN);ln(sel.x*ps,0,sel.x*ps,cv.height,false,GRN)}
@@ -1133,7 +1133,7 @@ wk.onpointermove=e=>{if(!cptr.has(e.pointerId)||!G)return;cptr.set(e.pointerId,[
  if(G.m=="move"){if(inner())panIn(sel,o,dx,dy);else{sel.x=o.x+dx;sel.y=o.y+dy;snapMove(sel)}}
  else if(G.m=="handle"){if(G.h=="rot")sel.r=snapRot(o.r+Math.atan2(p[1]-c[1],p[0]-c[0])-Math.atan2(G.p[1]-c[1],G.p[0]-c[0]));
   else if(sel.t=="t"&&(G.h=="l"||G.h=="r")){const a=p[0]-c[0],b=p[1]-c[1],co=Math.cos(sel.r),si=Math.sin(sel.r);sel.bw=cl(2*Math.abs(a*co+b*si),120,1000)}else if(G.h=="scl"||sel.t!="p"){setScale(sel,o,dist(p,c)/(dist(G.p,c)||1))}
-  else{const a=p[0]-c[0],b=p[1]-c[1],co=Math.cos(sel.r),si=Math.sin(sel.r);if(G.h=="l"||G.h=="r")sel.w=cl(2*Math.abs(a*co+b*si)-2*sel.fw,40,2600);else sel.h=cl(2*Math.abs(-a*si+b*co)-2*sel.fw,40,2600);if(magnet)snapSide(sel,G.h)}}
+  else{const a=p[0]-c[0],b=p[1]-c[1],co=Math.cos(sel.r),si=Math.sin(sel.r);if(G.h=="l"||G.h=="r")sel.w=cl(2*Math.abs(a*co+b*si)-2*sel.fw,40,2600);else sel.h=cl(2*Math.abs(-a*si+b*co)-2*sel.fw,40,2600);}}
  draw()};
 wk.onpointerup=wk.onpointercancel=e=>{if(!cptr.delete(e.pointerId))return;
  if(G&&G.m=="tap"&&e.type=="pointerup"&&!canvasMode){if(G.h=="del"){H();L=L.filter(o=>o!==sel);sel=null}
