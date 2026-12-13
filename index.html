@@ -1566,20 +1566,59 @@ const PH=[adj("السطوع","br",40,170,100,1),adj("التباين","ct",40,170
 const bFr=mkB("🖼️","الإطارات",()=>document.querySelector('#collageTabs [data-tab="3"]').click());
 $("tb").append(bFr,adj("الشفافية","op",10,100,100,0),...PH,bTx,bCt,bLk,bRs);$("tFlip").after(bFv,bIn);
 const AB=document.createElement("div");AB.id="agBar";AB.innerHTML="<output></output><nav></nav>";$("cvw").before(AB);
-const XF=document.createElement("div");XF.id="agXf";
-const rowX=(title,list)=>{const d=document.createElement("div");d.style.cssText="display:flex;gap:4px;align-items:center;overflow-x:auto;white-space:nowrap;margin:4px 0;flex:none";const h=document.createElement("b");h.textContent=title;h.style.fontSize="13px";d.append(h);list.forEach(([t,fn])=>{const b=mkB(t,t,fn);b.className="chip";b.style.cssText="padding:5px 9px;font-size:12px;flex:none";d.append(b)});XF.append(d);return d};
-const XS=rowX("العنصر:",[["⇋ عكس أفقي",act(()=>{H();sel.fl=!sel.fl})],["⇅ قلب رأسي",act(()=>{H();sel.fv=!sel.fv})],["⟳ 90°",act(()=>{H();sel.r+=Math.PI/2})],["180°",act(()=>{H();sel.r+=Math.PI})],["0° عدل",act(()=>{H();sel.r=0})]]);
 const flipBg=async(fx,fy,q)=>{const bg=S.bg;if(!bg||bg.k!="img"||!bg.blob)return;const im=await createImageBitmap(bg.blob),c=document.createElement("canvas");c.width=q?im.height:im.width;c.height=q?im.width:im.height;const g=c.getContext("2d");g.translate(c.width/2,c.height/2);if(q)g.rotate(Math.PI/2);g.scale(fx,fy);g.drawImage(im,-im.width/2,-im.height/2);if(im.close)im.close();const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));S.bg={k:"img",id:"i"+Date.now(),th:agMk(c,c.width,c.height,1400),blob};draw()};
 const mirrorAll=v=>{H();L.forEach(o=>{if(v){o.y=DH-o.y;o.fv=!o.fv}else{o.x=DW-o.x;o.fl=!o.fl}o.r=-(o.r||0)});S.base=null;flipBg(v?1:-1,v?-1:1);ui();draw()};
 const turnAll=()=>{H();const D=DH;S.land=!S.land;recalc();const k=DW/D;L.forEach(o=>{const x=o.x;o.x=(D-o.y)*k;o.y=x*k;o.r=(o.r||0)+Math.PI/2;["w","h","fw","rad","size","bw","mw","bd","ow"].forEach(p=>{if(o[p])o[p]*=k});o._k=""});S.base=null;flipBg(1,1,true);ui();draw()};
-rowX("التصميم كله:",[["⇋ عكس",()=>mirrorAll(false)],["⇅ قلب",()=>mirrorAll(true)],["⟳ تدوير 90°",turnAll]]);
-XS.style.display="none";
-AB.after(XF);
+/* ===== واجهة المحرر: شريط واحد تحت + لوحة صغيرة لكل أداة ===== */
+const PA=document.createElement("div");PA.id="paBar";const PS=document.createElement("div");PS.id="paSub";PS.hidden=true;$("collage").append(PS,PA);
+let paKey=null,paOpen="";
+const paFit=()=>{$("collage").style.setProperty("--pa",(80+(PS.hidden?0:PS.offsetHeight))+"px");requestAnimationFrame(()=>draw())};
+const paClose=()=>{paOpen="";PS.hidden=true;PS.textContent="";PA.querySelectorAll(".on").forEach(b=>b.classList.remove("on"));paFit()};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const row=items=>{const d=el("div","paRow");items.forEach(([t,fn,on])=>{const b=mkB(t,t,()=>{fn();if(on!==undefined){d.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}});if(on)b.classList.add("on");d.append(b)});return d};
+const slider=(name,min,max,step,val,set)=>{const l=el("label","paSl"),i=el("input"),o=el("output",null,Math.round(val*100)/100);i.type="range";i.min=min;i.max=max;i.step=step;i.value=val;let saved=false;i.oninput=()=>{if(!sel)return;if(!saved){H();saved=true}set(+i.value);o.textContent=Math.round(i.value*100)/100;draw()};i.onchange=()=>{saved=false};l.append(el("span",null,name),i,o);return l};
+const colors=(cur,set)=>{const d=el("div","paRow");PCOL.forEach(c=>{const b=mkB(c?"":"A",c||"تلقائي",()=>set(c));b.className="paSw";b.style.background=c||"transparent";d.append(b)});const i=el("input","paSw");i.type="color";i.value=cur||"#000000";let saved=false;i.oninput=()=>set(i.value,saved||!(saved=true));d.prepend(i);return d};
+const edit=fn=>{if(!sel)return;H();fn(sel);sel._k="";draw()};
+const PANELS={
+ flip:()=>{const deg=()=>((Math.round(sel.r*180/Math.PI)+180)%360+360)%360-180;const sl=slider("الزاوية",-180,180,1,deg(),v=>sel.r=v*Math.PI/180),rw=row([["⇋ عكس",()=>edit(o=>o.fl=!o.fl)],["⇅ قلب",()=>edit(o=>o.fv=!o.fv)],["⟲ 15°",()=>edit(o=>o.r-=Math.PI/12)],["⟳ 15°",()=>edit(o=>o.r+=Math.PI/12)],["⟳ 90°",()=>edit(o=>o.r+=Math.PI/2)],["180°",()=>edit(o=>o.r+=Math.PI)],["0° عدل",()=>edit(o=>o.r=0)]]);rw.addEventListener("click",()=>{sl.querySelector("input").value=deg();sl.querySelector("output").textContent=deg()});return[rw,sl]},
+ whole:()=>[row([["⇋ عكس التصميم",()=>mirrorAll(false)],["⇅ قلب التصميم",()=>mirrorAll(true)],["⟳ تدوير 90°",turnAll]])],
+ size:()=>[slider("الحجم",14,sel.t=="t"?600:1000,1,Math.round(sel.size),v=>{const f=v/sel.size;if(sel.bw)sel.bw*=f;sel.size=v;sel._k=""})],
+ font:()=>[row([...$("pfont").options].map(p=>[p.textContent,()=>{const o=sel,f=p.value;document.fonts.load('700 40px "'+f+'"').catch(()=>{}).then(()=>{o.font=f;o._k="";draw()});H()},sel.font==p.value]))].map(d=>{window.__moreFonts&&window.__moreFonts();[...d.children].forEach((b,i)=>b.style.fontFamily="'"+$("pfont").options[i].value+"'");return d}),
+ color:()=>[colors(sel.cu,(c,again)=>{if(!sel)return;if(!again)H();sel.cu=c;draw()})],
+ style:()=>[row([...$("pst").options].map(p=>[p.textContent,()=>edit(o=>o.st=p.value),sel.st==p.value]))],
+ align:()=>[row([["يمين","right"],["وسط","center"],["يسار","left"]].map(([t,a])=>[t,()=>edit(o=>o.al=a),txAl(sel)==a]))],
+ space:()=>[slider("بين الأسطر",.9,3,.05,sel.lh||1.45,v=>sel.lh=v),...(/[\u0600-\u06FF]/.test(sel.text)?[]:[slider("بين الحروف",-3,30,.5,sel.ls||0,v=>sel.ls=v)]),slider("عرض الشريط",0,2000,10,Math.round(sel.bw||0),v=>sel.bw=v)],
+ stroke:()=>[slider("السُمك",0,40,1,sel.ow||0,v=>sel.ow=v),colors(sel.oc,(c,again)=>{if(!sel)return;if(!again)H();sel.oc=c||"#000000";draw()})],
+ frame:()=>[slider("السُمك",0,30,1,sel.bd||0,v=>sel.bd=v),colors(sel.bc,(c,again)=>{if(!sel)return;if(!again)H();sel.bc=c||"#000000";draw()})],
+ op:()=>[slider("الشفافية",10,100,1,Math.round((sel.op??1)*100),v=>sel.op=v/100)],
+ adjust:()=>[slider("السطوع",40,170,1,sel.br??100,v=>sel.br=v),slider("التباين",40,170,1,sel.ct??100,v=>sel.ct=v),slider("التشبع",0,200,1,sel.sa??100,v=>sel.sa=v)],
+ layer:()=>[row([["⬆ للأمام",()=>$("tFwd").click()],["⬇ للخلف",()=>$("tBack").click()],["⌖ توسيط",()=>bCt.click()],["♻ استعادة",()=>bRs.click()]])]
+};
+const paPanel=(k,b)=>{if(paOpen==k)return paClose();paClose();paOpen=k;b.classList.add("on");const h=el("div","paHead");h.append(el("b",null,b.lastChild.textContent),mkB("✓","تم",paClose));PS.append(h,...PANELS[k]());PS.hidden=false;paFit()};
+const sheet=n=>{paClose();const b=document.querySelector('#collageTabs [data-tab="'+n+'"]');b&&b.click()};
+const press=id=>()=>{paClose();$(id).click()};
+function paSync(){
+ const o=sel&&L.includes(sel)?sel:null,key=o?o.id+":"+o.t+":"+!!o.img+":"+!!o.lock+":"+inside:"none";
+ if(key===paKey)return;const same=paKey&&paKey.split(":")[0]==key.split(":")[0];const sc=same?PA.scrollLeft:0;paKey=key;const keep=same?paOpen:"";paClose();
+ let T;
+ if(!o)T=[["📷","صور",press("cph")],["Aa","نص",()=>{paClose();openPh("","add","")}],["💬","عبارات",()=>sheet(4)],["🌸","ملصقات",()=>sheet(5)],["🎨","خلفية",()=>sheet(2)],["✨","قوالب",()=>sheet(0)],["📐","المقاس",()=>sheet(1)],["🖼️","إطارات",()=>sheet(3)],["🔄","قلب وتدوير","whole"],["⬇️","تصدير",()=>sheet(6)],["🗑","مسح الكل",press("tNew")]];
+ else{
+  const end=[["🔄","قلب وتدوير","flip"],["💧","الشفافية","op"],["📚","الترتيب","layer"],["⧉","نسخ",press("tDup")],[o.lock?"🔒":"🔓","قفل",()=>bLk.click()],["🗑","حذف",press("tDel")]];
+  if(o.t=="t")T=[["✎","تعديل",press("tEdit")],["🔤","الخط","font"],["🎨","اللون","color"],["↔","الحجم","size"],["▭","الشكل","style"],["≡","محاذاة","align"],["↕","المسافات","space"],["Ⓐ","إطار الحروف","stroke"],["⬚","إطار الصندوق","frame"],...end];
+  else if(o.t=="s")T=[["↔","الحجم","size"],...end];
+  else T=[["🖼","تغيير",press("tImg")],...(o.img?[["✂","قص",press("tCrop")],["🪄","إزالة الخلفية",press("tBg")],["🧽","ممحاة",press("tEr")],["✄","قطع",press("tCut")],["🌈","مؤثرات",()=>{paClose();bFx.click()}],["☀️","ضبط","adjust"],["✋",inside?"داخل الإطار":"تحريك الإطار",()=>bIn.click()]]:[]),["🖼️","الإطار",()=>sheet(3)],...end];
+ }
+ PA.textContent="";let openB=null;
+ T.forEach(([ic,name,a])=>{const b=el("button");b.type="button";b.append(el("i",null,ic),el("span",null,name));b.onclick=()=>typeof a=="string"?paPanel(a,b):a();if(a===keep)openB=b;PA.append(b)});
+ PA.scrollLeft=sc;if(openB)paPanel(keep,openB);
+}
+const paFitBtn=mkB("⛶","ملاءمة الشاشة",()=>{setView(1,0,0);bar()});paFitBtn.id="paFitBtn";$("collage").append(paFitBtn);
+
 const k100=()=>cv.width/(cv.offsetWidth||cv.width);
 const zc=z=>{const r=$("cvw").getBoundingClientRect();zoomAt(z,r.left+r.width/2,r.top+r.height/2)};
 const bPan=mkB("✋ تحريك مساحة العمل","",()=>{canvasMode=!canvasMode;bar()});
 AB.lastChild.append(mkB("−","تصغير",()=>zc(vz.z/1.25)),mkB("＋","تكبير",()=>zc(vz.z*1.25)),mkB("Fit","ملاءمة",()=>{setView(1,0,0);bar()}),mkB("100%","الحجم الأصلي",()=>zc(k100())),bPan);
-function bar(){const e=exd(),p=sel&&sel.t=="p";XS.style.display=sel?"flex":"none";$("collage").classList.toggle("ag-sel",!!sel);if(!sel)AJ.hidden=true;if(!p)FP.hidden=true;bFr.hidden=!p;PH.forEach(b=>b.hidden=!(p&&sel.img));bCt.hidden=bRs.hidden=$("tb").lastChild.hidden=!sel;bLk.hidden=!sel;bLk.textContent=sel&&sel.lock?"🔒":"🔓";$("tb").querySelector('[title="الشفافية"]').hidden=!sel;AB.firstChild.textContent=(sel?(p?"مقاس الإطار: ":"مقاس العنصر: ")+sizeTxt(sel):`مقاس التصميم: ${e.w} × ${e.h} سم (${S.land?"عرضي":"طولي"})`)+` | التكبير ${Math.round(vz.z/k100()*100)}%`;
+function bar(){const e=exd(),p=sel&&sel.t=="p";queueMicrotask(paSync);$("collage").classList.toggle("ag-sel",!!sel);if(!sel)AJ.hidden=true;if(!p)FP.hidden=true;bFr.hidden=!p;PH.forEach(b=>b.hidden=!(p&&sel.img));bCt.hidden=bRs.hidden=$("tb").lastChild.hidden=!sel;bLk.hidden=!sel;bLk.textContent=sel&&sel.lock?"🔒":"🔓";$("tb").querySelector('[title="الشفافية"]').hidden=!sel;AB.firstChild.textContent=(sel?(p?"مقاس الإطار: ":"مقاس العنصر: ")+sizeTxt(sel):`مقاس التصميم: ${e.w} × ${e.h} سم (${S.land?"عرضي":"طولي"})`)+` | التكبير ${Math.round(vz.z/k100()*100)}%`;
  bTx.hidden=!(sel&&sel.t=="t");if(bTx.hidden)TXP.hidden=true;else if(!TXP.hidden)txSync();bPan.classList.toggle("on",canvasMode);bFv.hidden=!sel;bIn.hidden=!(p&&sel.img);bIn.textContent=inside?"داخل الإطار":"تحريك الإطار";bRedo.disabled=!redo.length}
 $("tEdit").onclick=()=>{if(sel&&sel.t=="t")openPh("","edit",sel.text)};
 $("cenh").onclick=()=>{S.enh=!S.enh;ui();draw()};let tk;$("ck").oninput=e=>{S.k=e.target.value/100;clearTimeout(tk);tk=setTimeout(draw,120)};
@@ -3188,5 +3227,32 @@ window.__cpZip=zipBlob;
   }
 })();
 </script>
+<style id="paCss">
+#collage #collageTabs,#collage #tb,#collage.ag-sel .cprev #tb,#collage #agBar,#collage #agSug,#collage #agTx,#collage #agAdj{display:none!important}
+#collage .cg .cprev{bottom:var(--pa,80px)!important}
+#collage .cprev #cvw{padding:10px!important}
+#collage #ctoast{position:absolute;left:0;right:0;bottom:2px;text-align:center;pointer-events:none;margin:0}
+#collage #szRd{display:none}
+#paBar{position:fixed;left:0;right:0;bottom:0;height:80px;z-index:55;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--bg);color:var(--fg);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-sizing:border-box;direction:rtl}
+#paBar::-webkit-scrollbar,.paRow::-webkit-scrollbar{display:none}
+#paBar button{flex:none;min-width:64px;border:0;background:none;color:inherit;font:inherit;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 4px;cursor:pointer}
+#paBar i{font-style:normal;font-size:22px;line-height:26px}
+#paBar span{font-size:11px;white-space:nowrap}
+#paBar button.on{color:#f2b01e}
+#paSub{position:fixed;left:0;right:0;bottom:80px;z-index:54;max-height:34vh;overflow-y:auto;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;padding:6px 10px 8px;direction:rtl}
+#paSub[hidden],#collage[hidden] #paSub,#collage[hidden] #paBar{display:none}
+.paHead{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.paHead button{border:0;background:#f2b01e;color:#111;border-radius:8px;width:40px;height:28px;font-weight:700}
+.paRow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+.paRow button{flex:none;border:0;border-radius:10px;background:var(--chip);color:inherit;font:inherit;font-size:13px;padding:8px 12px}
+.paRow button.on{background:#f2b01e;color:#111}
+.paRow .paSw{width:34px;height:34px;flex:none;padding:0;border-radius:50%;border:2px solid #8888;overflow:hidden}
+.paSl{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;font-size:12px;margin:6px 0}
+.paSl input{width:100%;min-width:0}
+.paSl output{color:#f2b01e;text-align:center}
+#paFitBtn{position:fixed;top:66px;left:10px;z-index:30;width:36px;height:36px;border:0;border-radius:10px;background:var(--chip);color:var(--fg);font-size:16px}
+#collage[hidden] #paFitBtn{display:none}
+#collage #collSheet{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+</style>
 </body>
 </html>
