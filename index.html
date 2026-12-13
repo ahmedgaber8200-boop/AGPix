@@ -3254,5 +3254,50 @@ window.__cpZip=zipBlob;
 #collage[hidden] #paFitBtn{display:none}
 #collage #collSheet{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 </style>
+<style id="phCss">
+#phm{z-index:200;padding:0;background:var(--card);place-items:stretch}
+#phm .mbox{width:100%!important;max-width:640px;margin-inline:auto;max-height:none!important;height:100vh;height:100dvh;box-sizing:border-box;border-radius:0;overflow-y:auto!important;overscroll-behavior:contain;padding:0 14px}
+#phm .mbox>*{flex:none}
+#phm h3{position:sticky;top:0;z-index:2;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;font-size:18px}
+#phm h3 button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--chip);color:var(--fg);font-size:20px}
+#phm #phl{grid-template-columns:1fr;max-height:none;overflow:visible;gap:10px}
+#phm #phl:empty{display:none}
+#phm #phl .ph{font-size:17px;padding:16px 12px;line-height:1.7;min-height:56px}
+#phm .mbox>div:last-child{position:sticky;bottom:0;background:var(--card);display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+#phm .mbox>div:last-child button{flex:1}
+</style>
+<script>
+/* إغلاق واضح + زر/سحبة الرجوع تقفل المفتوح بدل ما تخرج من الموقع */
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var title=$("pht"),x=document.createElement("button"),txt=document.createElement("span");
+ x.type="button";x.textContent="✕";x.setAttribute("aria-label","إغلاق");x.onclick=function(){$("phok").click()};
+ function head(){if(x.parentNode===title)return;txt.textContent=title.textContent;title.textContent="";title.append(txt,x)}
+ head();new MutationObserver(head).observe(title,{childList:true});
+ function top(){
+  var o=document.querySelector("#agCrop [data-x],#agBg [data-x]");if(o&&o.getClientRects().length)return o;
+  if(!$("phm").hidden)return $("phok");
+  if($("collage").hidden)return null;
+  if($("collSheet").classList.contains("open"))return $("collSheetClose");
+  var p=$("paSub");return p&&!p.hidden?p.querySelector(".paHead button"):null;
+ }
+ function level(){return (history.state&&history.state.agEd)||0}
+ /* المتصفح بيحترم خطوات الرجوع اللي اتسجلت مع لمسة من المستخدم بس */
+ document.addEventListener("click",function(e){
+  if(!e.isTrusted)return;
+  setTimeout(function(){
+   if($("collage").hidden)return;
+   var want=top()?2:1;
+   for(var n=level()+1;n<=want;n++)history.pushState({agEd:n},"");
+  },0);
+ },true);
+ window.addEventListener("popstate",function(){
+  var b=top();
+  if(b){b.click();return}
+  if($("collage").hidden)return;
+  if(level())history.back();else $("collClose").click();
+ });
+})();
+</script>
 </body>
 </html>
