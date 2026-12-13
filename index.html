@@ -1140,7 +1140,7 @@ async function add(files){const fresh=!L.some(o=>o.t=="p"&&o.img);files=[...file
  for(const f of files){msg(`جارٍ تحميل الصور ${++k}/${files.length}…`);try{const it=await proc(f),slot=L.find(o=>o.t=="p"&&!o.img);
   if(slot)slot.img=it;else{if(L.filter(o=>o.t=="p").length>=30)break;const a=it.th.width/it.th.height,w=a>=1?320:320*a,h=a>=1?320/a:320;addP(mkP({w,h,x:DW/2+(Math.random()-.5)*200,y:DH/2+(Math.random()-.5)*200,r:(Math.random()-.5)*.1,img:it}));added++}}catch(_){fail++}}
  {const np=L.filter(o=>o.t=="p").length;if(S.want&&np>S.want)S.want=np}
- if(S.base){if(added||(fresh&&files.length>1))layoutN(L.filter(o=>o.t=="p"&&o.img).length)}else if(added>1)arrange(S.lay);msg(fail?`تعذر قراءة ${fail} صورة — جرّب صيغة JPG أو PNG.`:"");ui();draw()}
+ if(S.base){if(added||(fresh&&files.length>1))layoutN(L.filter(o=>o.t=="p"&&o.img).length)}else if(added>1)arrange(S.lay);msg((fail?`تعذر قراءة ${fail} صورة — جرّب صيغة JPG أو PNG. `:"")+`وصل من الموبايل ${files.length} صورة — إجمالي الصور في الكولاج ${L.filter(o=>o.t=="p"&&o.img).length}`);ui();draw()}
 $("cph").onchange=e=>{add(e.target.files);e.target.value=""};$("cph2").onchange=e=>{add(e.target.files);e.target.value=""};document.addEventListener("paste",e=>{if($("collage").hidden)return;const cd=e.clipboardData,f=[...((cd&&cd.files)||[])];if(!f.length&&cd&&cd.items)for(const it of cd.items)if(it.kind=="file"){const g=it.getAsFile();if(g)f.push(g)}if(f.length){e.preventDefault();add(f)}setTimeout(()=>{$("pz").textContent=PZT},0)});const PZT=$("pz").textContent;cv.ondragover=e=>e.preventDefault();cv.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files)};
 $("cone").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!pickL)return;msg("جارٍ تحميل الصورة…");try{const it=await proc(f);H();pickL.img=it;pickL.crop=null}catch(_){}msg("");ui();draw()};
 function applyN(n){H();if(S.base){layoutN(n);ui();draw();return}let P=L.filter(o=>o.t=="p");while(P.length<n){addP(mkP());P=L.filter(o=>o.t=="p")}
@@ -1660,7 +1660,7 @@ function applyTpl(t){agEv("template_apply",{template:t.n,photos:t.ph.length});H(
  PH.forEach(([cx,cy,w,h,f,rd,rot],i)=>{const fw=f=="x"?0:f&&f!="w"?12:8;L.push(mkP({x:cx*DW,y:cy*DH,w:w*DW-2*fw,h:h*DH-2*fw,fc:f=="x"?null:FC2[f||"w"],fw,rad:rd==null?3:rd,r:rot||0,sh:f!="x",img:imgs[i]||null}))});
  S.base={dh:DH,r:L.map(({x,y,w,h,r,fc,fw,rad,sh})=>({x,y,w,h,r:r||0,fc,fw:fw||0,rad,sh}))};
  for(let i=PH.length;i<imgs.length;i++)L.push(mkP({img:imgs[i]}));
- t.tx.forEach(([text,st,cx,cy,size,r,font,col,mw])=>L.push(fitTx({id:uid++,t:"t",text,font:font||"Amiri",st,size,col:col||"#ffffff",x:cx*DW,y:cy*DH,r:r||0,mw:mw||640},DW*.96)));
+ t.tx.forEach(([text,st,cx,cy,size,r,font,col,mw])=>{const o=fitTx({id:uid++,t:"t",text,font:font||"Amiri",st,size,col:col||"#ffffff",x:cx*DW,y:cy*DH,r:r||0,mw:mw||640},DW*.96),w=tm(o)[0];o.x=Math.min(DW-w/2,Math.max(w/2,o.x));L.push(o)});
  t.st.forEach(([ch,cx,cy,size,r])=>L.push({id:uid++,t:"s",ch,x:cx*DW,y:cy*DH,size,r:r||0}));
  {const n=Math.max(S.want||0,imgs.length>1?imgs.length:0);if(n)layoutN(n)}
  ui();draw();msg(imgs.length?`تم تطبيق القالب ووضع ${imgs.length} صورة — اسحب أي عنصر لتعديل مكانه.`:"تم تطبيق القالب — اضغط على أي مربع فارغ لإضافة صورتك.");try{sugSync(true);fonts().then(draw)}catch(_){}}
