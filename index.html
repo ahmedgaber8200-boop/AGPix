@@ -1163,7 +1163,20 @@ wk.onpointerup=wk.onpointercancel=e=>{if(!cptr.delete(e.pointerId))return;
   else if(!G.h){sel=hit(G.p);if(sel&&sel.t=="p"&&!sel.img){pickL=sel;$("cone").click()}}ui();draw()}
  if(!cptr.size){G=null;clr();ui2();draw()}else if(G)G.m="done"};
 $("tView").onclick=()=>setView(1,0,0);cv.addEventListener("gesturestart",e=>e.preventDefault());
-$("cvw").addEventListener("wheel",e=>{e.preventDefault();setTimeout(bar);const r=cv.getBoundingClientRect(),lx=r.left-vz.tx,ly=r.top-vz.ty,z0=vz.z,z=Math.min(6,Math.max(1,z0*(e.deltaY<0?1.15:1/1.15))),cx=(e.clientX-lx-vz.tx)/z0,cy=(e.clientY-ly-vz.ty)/z0;setView(z,e.clientX-lx-z*cx,e.clientY-ly-z*cy)},{passive:false});
+$("cvw").addEventListener("wheel",e=>{e.preventDefault();setTimeout(bar);const u=e.deltaMode==1?16:1,dx=e.deltaX*u,dy=e.deltaY*u;
+ if(e.ctrlKey||e.metaKey){const r=cv.getBoundingClientRect(),lx=r.left-vz.tx,ly=r.top-vz.ty,z0=vz.z,z=Math.min(8,Math.max(.4,z0*(dy<0?1.15:1/1.15))),cx=(e.clientX-lx-vz.tx)/z0,cy=(e.clientY-ly-vz.ty)/z0;setView(z,e.clientX-lx-z*cx,e.clientY-ly-z*cy)}
+ else if(e.shiftKey)setView(vz.z,vz.tx-(dx||dy),vz.ty);
+ else setView(vz.z,vz.tx-dx,vz.ty-dy)},{passive:false});
+(()=>{const n=document.createElement("div");n.id="agNav";n.setAttribute("aria-label","تحريك مساحة العمل");
+ n.innerHTML='<button type="button" data-a="up" title="لفوق">▲</button><div><button type="button" data-a="left" title="لليسار">◀</button><button type="button" data-a="fit" title="ملاءمة الشاشة">⛶</button><button type="button" data-a="right" title="لليمين">▶</button></div><button type="button" data-a="down" title="لتحت">▼</button><div><button type="button" data-a="out" title="تصغير">−</button><button type="button" data-a="in" title="تكبير">＋</button></div>';
+ $("collage").append(n);
+ n.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const a=b.dataset.a,st=Math.max(90,cv.offsetHeight*.25),r=wk.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(a=="up")setView(vz.z,vz.tx,vz.ty+st);else if(a=="down")setView(vz.z,vz.tx,vz.ty-st);else if(a=="left")setView(vz.z,vz.tx+st,vz.ty);else if(a=="right")setView(vz.z,vz.tx-st,vz.ty);
+  else if(a=="fit")setView(1,0,0);else if(a=="in")zoomAt(vz.z*1.25,cx,cy);else if(a=="out")zoomAt(vz.z/1.25,cx,cy);setTimeout(bar)}})();
+(()=>{let mp=null;wk.addEventListener("pointerdown",e=>{if(e.button!==1)return;e.preventDefault();e.stopPropagation();mp={x:e.clientX,y:e.clientY,v:{...vz}};try{wk.setPointerCapture(e.pointerId)}catch(_){}wk.style.cursor="grabbing"},true);
+ wk.addEventListener("pointermove",e=>{if(!mp)return;setView(vz.z,mp.v.tx+e.clientX-mp.x,mp.v.ty+e.clientY-mp.y)},true);
+ const end=e=>{if(!mp)return;mp=null;wk.style.cursor="";setTimeout(bar)};wk.addEventListener("pointerup",end,true);wk.addEventListener("pointercancel",end,true);
+ wk.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault()})})();
 const mkP=(o={})=>({id:uid++,t:"p",x:DW/2,y:DH/2,w:260,h:340,r:0,fc:FR.c,fw:FR.c?FR.w:0,rad:FR.rad,sh:FR.sh,img:null,...o});
 const addP=o=>{const i=L.findIndex(q=>q.t!="p");i<0?L.push(o):L.splice(i,0,o)};
 function grid(n,R,g){let best=1,bs=1e9;for(let r=1;r<=n;r++){const cols=Math.ceil(n/r),a=(R.w/cols)/(R.h/r),sc=Math.abs(Math.log(a/.85))+(r*cols-n)*.05;if(sc<bs){bs=sc;best=r}}
@@ -1881,16 +1894,24 @@ async function pdfBlob(jb,e){const u=new Uint8Array(await jb.arrayBuffer()),pw=(
  const xr=n;a("xref\n0 6\n0000000000 65535 f \n"+[1,2,3,4,5].map(i=>String(o[i]).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(P,{type:"application/pdf"})}
 async function fonts(){if(window.__moreFonts)window.__moreFonts();try{await Promise.all(Array.from(new Set(["Amiri","Reem Kufi","Aref Ruqaa","Cairo"].concat(L.filter(o=>o.t=="t").map(o=>o.font)))).map(f=>document.fonts.load(`700 40px "${f}"`,"ابتAab")))}catch(_){}}
 async function buildVec(fmt){
- const T=L.filter(o=>o.t=="t");if(!T.length){msg("صيغ القص بتصدّر النصوص بس — أضف نصًا واحدًا على الأقل.");return null}
+ const T=L.filter(o=>o.t=="t"),Ph=L.filter(o=>o.t=="p"&&o.img);
+ if(!T.length&&!Ph.length){msg("صيغ القص (AI / DXF / PLT / SVG / CNC) بتصدّر النصوص والصور — أضف نصًا أو صورة (يفضّل بعد إزالة الخلفية).");return null}
  msg("جارٍ تجهيز مسارات القص…");await fonts();
  const e=exd(),k=2600/Math.max(DW,DH),W=Math.round(DW*k),Hh=Math.round(DH*k),c=document.createElement("canvas");c.width=W;c.height=Hh;
  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,Hh);x.fillStyle="#000";
  T.forEach(o=>{o._k="";tm(o);x.save();x.translate(o.x*k,o.y*k);x.rotate(o.r);x.scale(o.fl?-k:k,o.fv?-k:k);x.font=`700 ${o.size}px "${o.font}",serif`;x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.textAlign=txAl(o);try{x.letterSpacing=txLs(o)+"px"}catch(_){}
   const n=o._l.length,ax=txAx(o);o._l.forEach((l,i)=>x.fillText(l,ax,(i-(n-1)/2)*o.size*(o.lh||1.45)));x.restore()});
+ if(Ph.length){const pc=document.createElement("canvas");pc.width=W;pc.height=Hh;const px=pc.getContext("2d");
+  for(const o of Ph){msg("جارٍ تجهيز الصورة…");const bm=await createImageBitmap(o.img.blob);px.clearRect(0,0,W,Hh);drawL(px,o,k,bm,true);if(bm.close)bm.close();
+   const id=px.getImageData(0,0,W,Hh),d=id.data,area=Math.max(1,o.w*o.h*k*k);let an=0;for(let i=3;i<d.length;i+=4)if(d[i]>=128)an++;
+   const alpha=(area-Math.min(area,an))/area>.03;
+   for(let i=0;i<d.length;i+=4){const a=d[i+3],on=alpha?a>=100:(a>=128&&(d[i]*.3+d[i+1]*.59+d[i+2]*.11)<128);d[i]=d[i+1]=d[i+2]=0;d[i+3]=on?255:0}
+   px.putImageData(id,0,0);x.drawImage(pc,0,0)}
+  pc.width=pc.height=1}
  const R=agTrace(x.getImageData(0,0,W,Hh).data,W,Hh,128,1.4);c.width=c.height=1;
- if(!R.length){msg("مالقيتش نصوص داخل حدود الكولاج.");return null}
+ if(!R.length){msg("مالقيتش أشكال داخل حدود الكولاج — لو الصورة ليها خلفية بيضاء استخدم «إزالة الخلفية» الأول.");return null}
  const m=e.w*10/W,P=R.map(o=>({closed:true,p:o.p.map(q=>[q[0]*m,(Hh-q[1])*m])})),name=`agpix-collage-${e.w}x${e.h}`;
- msg("تم ✓ المقاس "+e.w*10+"×"+e.h*10+" مم — النصوص بس");
+ msg("تم ✓ المقاس "+e.w*10+"×"+e.h*10+" مم — "+(Ph.length&&T.length?"نصوص وصور":Ph.length?"الصورة (مسارات)":"النصوص"));
  if(fmt=="dxf")return{blob:new Blob([agToDXF(P)],{type:"application/octet-stream"}),name:name+".dxf"};
  if(fmt=="plt")return{blob:new Blob([agToPLT(P)],{type:"application/octet-stream"}),name:name+".plt"};
  if(fmt=="svg")return{blob:new Blob([agToSVG(P,e.w*10,e.h*10,true)],{type:"image/svg+xml"}),name:name+".svg"};
@@ -3421,5 +3442,15 @@ window.__cpZip=zipBlob;
  var tries=0,iv=setInterval(function(){if(boot()||++tries>60)clearInterval(iv)},250);
 })();
 </script>
+<style id="agNavCss">
+#agNav{display:none}
+@media (hover:hover) and (pointer:fine){
+ #agNav{display:flex;flex-direction:column;align-items:center;gap:4px;position:fixed;left:10px;bottom:calc(var(--pa,80px) + 14px);z-index:30}
+ #agNav div{display:flex;gap:4px}
+ #agNav button{width:36px;height:36px;border:0;border-radius:10px;background:var(--chip);color:var(--fg);font-size:15px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+ #agNav button:hover{background:#f2b01e;color:#111}
+}
+#collage[hidden] #agNav{display:none!important}
+</style>
 </body>
 </html>
