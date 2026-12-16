@@ -546,19 +546,19 @@ html[dir=ltr] .conv2,html[dir=ltr] #agTx{direction:ltr}
   <small style="color:var(--mut)">أداة</small>
   <h1>محول الصيغ</h1>
   <p>ارفع الملف، اختار الصيغة، وحمّل أو شارك. من المتصفح مباشرة.</p>
-  <label class="drop2" id="conv2Drop"><b>📁 اضغط لاختيار ملف</b><small id="conv2Name">PNG · JPG · WEBP · GIF · BMP · AVIF · SVG · DXF · PLT</small><input type="file" id="conv2File" accept="image/*,.svg,.dxf,.heic,.heif,.avif,.bmp,.webp,.gif" hidden></label>
+  <label class="drop2" id="conv2Drop"><b>📁 اضغط لاختيار ملف</b><small id="conv2Name">PNG · JPG · WEBP · GIF · BMP · AVIF · SVG · DXF · PLT · AI</small><input type="file" id="conv2File" accept="image/*,.svg,.dxf,.heic,.heif,.avif,.bmp,.webp,.gif" hidden></label>
   <div class="preview2" id="conv2Preview" hidden><img id="conv2Img" alt=""><div id="conv2Info" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div>
   <div style="font-weight:700;margin-top:14px">حوّل إلى:</div>
   <div class="fmt-grid" id="conv2Fmts">
     <button data-f="png" class="on">PNG</button><button data-f="jpg">JPG</button><button data-f="webp">WEBP</button><button data-f="gif">GIF</button><button data-f="bmp">BMP</button>
-    <button data-f="avif">AVIF</button><button data-f="pdf">PDF</button><button data-f="svg">SVG</button><button data-f="dxf">DXF</button><button data-f="nc">CNC</button><button data-f="plt">PLT</button>
+    <button data-f="avif">AVIF</button><button data-f="pdf">PDF</button><button data-f="svg">SVG</button><button data-f="dxf">DXF</button><button data-f="nc">CNC</button><button data-f="plt">PLT</button><button data-f="ai" title="Adobe Illustrator 8.0">AI</button>
   </div>
   <div class="tracerow" id="conv2TraceRow" hidden><input type="checkbox" id="conv2Trace"><label for="conv2Trace">تحويل لمسارات متجهة للقص (أسود على أبيض)</label></div>
   <div class="vopts" id="conv2Vec" hidden><label>العرض بالمليمتر<input type="number" id="conv2W" value="100" min="1"></label><label>حساسية الأسود (1–254)<input type="number" id="conv2T" value="128" min="1" max="254"></label></div>
   <label class="inl">الجودة <input type="range" id="conv2Q" min="50" max="100" value="92"> <span id="conv2QVal">92%</span></label>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn w" id="conv2Dl">⬇ تحويل وتحميل</button><button class="btn s w" id="conv2Share">↗ مشاركة</button></div>
   <div id="conv2Msg" style="font-size:13px;min-height:20px;margin-top:10px;color:var(--mut)"></div>
-  <div style="font-size:12px;color:var(--mut)">كل الصيغ شغالة: صور → PNG / JPG / WEBP / GIF / BMP / AVIF / PDF / SVG، وتصاميم → DXF / CNC / PLT للـ Artcut.</div>
+  <div style="font-size:12px;color:var(--mut)">كل الصيغ شغالة: صور → PNG / JPG / WEBP / GIF / BMP / AVIF / PDF / SVG، وتصاميم → DXF / CNC / PLT للـ Artcut، وAI (Adobe Illustrator 8.0) كمسارات متجهة.</div>
 </div>
 <div style="display:none" aria-hidden="true">
 <small style="color:var(--mut)">أداة</small>
@@ -627,8 +627,8 @@ html[dir=ltr] .conv2,html[dir=ltr] #agTx{direction:ltr}
     <section><h4>٥ · ملصقات وزخارف</h4><input id="stkq" type="search" placeholder="🔍 ابحث عن ملصق بالاسم" autocomplete="off" style="width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:15px"><div class="stk" id="stk"></div></section>
     <section><h4>٦ · التحسين والتصدير</h4>
       <button class="btn s w" id="cenh">✨ تحسين الصور تلقائيًا</button>
-      <label class="inl" id="kw" hidden>القوة <input type="range" id="ck" min="10" max="100" value="60"></label>
-      <div style="font-weight:700;margin-top:10px">📤 صيغة تصدير المشروع</div><div class="export-chips" id="exportFmtChips"><button data-f="jpg" class="on">JPG</button><button data-f="png">PNG</button><button data-f="webp">WEBP</button><button data-f="pdf">PDF</button><button data-f="svg">SVG</button><button data-f="dxf">DXF</button><button data-f="nc">CNC</button><button data-f="plt">PLT</button></div><label class="inl">الصيغة <select id="cfmt"><option value="jpg">JPG (حجم أصغر)</option><option value="png">PNG (جودة كاملة)</option><option value="pdf">PDF (للطباعة بالمقاس الحقيقي)</option><option value="plt">PLT (نصوص للقص)</option><option value="dxf">DXF (نصوص للقص)</option><option value="svg">SVG (نصوص مسارات)</option><option value="nc">CNC (نصوص)</option></select></label>
+      <label class="inl" id="kw" hidden>القوة <input type="range" id="ck" min="10" max="100" value="75"></label>
+      <div style="font-weight:700;margin-top:10px">📤 صيغة تصدير المشروع</div><div class="export-chips" id="exportFmtChips"><button data-f="jpg" class="on">JPG</button><button data-f="png">PNG</button><button data-f="webp">WEBP</button><button data-f="pdf">PDF</button><button data-f="svg">SVG</button><button data-f="dxf">DXF</button><button data-f="nc">CNC</button><button data-f="plt">PLT</button><button data-f="ai">AI</button></div><label class="inl">الصيغة <select id="cfmt"><option value="jpg">JPG (حجم أصغر)</option><option value="png">PNG (جودة كاملة)</option><option value="pdf">PDF (للطباعة بالمقاس الحقيقي)</option><option value="plt">PLT (نصوص للقص)</option><option value="dxf">DXF (نصوص للقص)</option><option value="svg">SVG (نصوص مسارات)</option><option value="ai">AI — Adobe Illustrator 8.0 (نصوص مسارات)</option><option value="nc">CNC (نصوص)</option></select></label>
       <div id="cinfo2" style="font-size:12px;color:var(--mut)"></div>
       <button class="btn w" id="cdl">⬇ تحميل الكولاج</button><button class="btn s w" id="csh">↗ مشاركة</button>
       <div id="cmsg2" style="font-size:13px;min-height:20px"></div></section>
@@ -949,7 +949,7 @@ const OC={"عيد ميلاد":["كل عام وأنت بخير يا أغلى ال
 const STK=["💗","🩷","🤍","🖤","❤️","🌸","🌺","🌷","🌼","✨","⭐","🦋","🕊️","🍃","🌿","💍","🎂","🎓","🌙","☁️","👑","🎀","🕌","☪️"];
 const VEC=[["🐦 سرب طيور","v:birds"],["💖 قلب مرسوم","v:heart"],["✦ لمعة ذهبية","v:spark"]];
 const FC=[["أبيض","#ffffff"],["وردي","#f4b6c2"],["أزرق","#5b8aa6"],["بيج","#e9dcc9"],["أسود","#111111"],["بدون",null]];
-const S={sz:1,land:false,bg:"#ffffff",lay:"grid",enh:false,k:.6,ts:"kraft",tf:"Amiri"};
+const S={sz:1,land:false,bg:"#ffffff",lay:"grid",enh:false,k:.75,ts:"kraft",tf:"Amiri"};
 const FR={c:"#ffffff",w:10,rad:6,sh:true};
 let L=[],sel=null,hist=[],DW=1000,DH=1333,ps=1,mode=null,g0=null,dirty=false,uid=1,bgK="",bgC=null,phMode="add",raf=0,pickL=null,edge=null;
 const ptr=new Map(),cptr=new Map(),cv=$("ccv"),CIMG={};let vz={z:1,tx:0,ty:0},vg=null;
@@ -987,10 +987,26 @@ function fitTx(o,max){const w=tm(o)[0];if(w>max){o.size=Math.max(14,Math.floor(o
 function txAx(o){const w=tm(o)[0],p=o.size*.65,a=txAl(o);return a=="right"?w/2-p:a=="left"?-w/2+p:0}
 function box(o){return o.t=="p"?[o.w+2*o.fw,o.h+2*o.fw]:o.t=="s"?[o.size,(o.ch&&o.ch.slice(0,4)=="img:"&&CIMG[o.ch.slice(4)])?o.size*CIMG[o.ch.slice(4)].ar:o.size]:tm(o)}
 function enh(id,k){const d=id.data,n=d.length/4,h=new Uint32Array(256);for(let i=0;i<d.length;i+=4)h[(d[i]*.3+d[i+1]*.59+d[i+2]*.11)|0]++;
- let lo=0,hi=255,c=0;for(;lo<255;lo++){c+=h[lo];if(c>n*.01)break}c=0;for(;hi>0;hi--){c+=h[hi];if(c>n*.01)break}
- const sc=255/Math.max(60,hi-lo),sat=1+.3*k,T=new Uint8Array(256);for(let v=0;v<256;v++){let t=Math.min(1,Math.max(0,(v-lo)*sc/255));t=Math.pow(t,1-.1*k);T[v]=Math.round((v/255*(1-k)+t*k)*255)}
+ let lo=0,hi=255,c=0;for(;lo<255;lo++){c+=h[lo];if(c>n*.005)break}c=0;for(;hi>0;hi--){c+=h[hi];if(c>n*.005)break}
+ const kk=Math.min(1,k*1.1),sc=255/Math.max(70,hi-lo),sat=1+.2*k,T=new Uint8Array(256);
+ for(let v=0;v<256;v++){let t=Math.min(1,Math.max(0,(v-lo)*sc/255));t=Math.pow(t,1-.06*k);const sm=t*t*(3-2*t);t=t*(1-.25*k)+sm*.25*k;T[v]=Math.round((v/255*(1-kk)+t*kk)*255)}
  for(let i=0;i<d.length;i+=4){const r=T[d[i]],g=T[d[i+1]],b=T[d[i+2]],y=r*.3+g*.59+b*.11;d[i]=y+(r-y)*sat;d[i+1]=y+(g-y)*sat;d[i+2]=y+(b-y)*sat}}
-function sharp(id,w,h,k){const s=.45*k,d=id.data,o=new Uint8ClampedArray(d),w4=w*4;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;for(let c=0;c<3;c++){const j=i+c;d[j]=o[j]*(1+4*s)-s*(o[j-4]+o[j+4]+o[j-w4]+o[j+w4])}}}
+function bxH(a,o,w,h,r){const inv=1/(2*r+1);for(let y=0;y<h;y++){const b=y*w;let s=0;for(let x=-r;x<=r;x++)s+=a[b+(x<0?0:x>=w?w-1:x)];for(let x=0;x<w;x++){o[b+x]=(s*inv+.5)|0;s+=a[b+(x+r+1>=w?w-1:x+r+1)]-a[b+(x-r<0?0:x-r)]}}}
+function bxV(a,o,w,h,r){const inv=1/(2*r+1),col=new Int32Array(w);for(let y=-r;y<=r;y++){const b=(y<0?0:y>=h?h-1:y)*w;for(let x=0;x<w;x++)col[x]+=a[b+x]}
+ for(let y=0;y<h;y++){const b=y*w,p=(y+r+1>=h?h-1:y+r+1)*w,m=(y-r<0?0:y-r)*w;for(let x=0;x<w;x++){o[b+x]=(col[x]*inv+.5)|0;col[x]+=a[p+x]-a[m+x]}}}
+function gblur(p,w,h,r){const t=new Uint8Array(p.length),q=Math.max(1,Math.round(r));for(let i=0;i<3;i++){bxH(p,t,w,h,q);bxV(t,p,w,h,q)}}
+function sharp(id,w,h,k,up,mul){up=up||1.5;mul=mul||1;const d=id.data,N=w*h,Y=new Uint8Array(N);
+ for(let i=0,j=0;j<N;i+=4,j++)Y[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;
+ const sg=Math.min(7,Math.max(1,.55*up)),cl=Math.min(50,Math.max(8,Math.min(w,h)/40)),a1=(.5+1.1*k)*mul,a2=.35*k*mul;
+ const B1=Y.slice();gblur(B1,w,h,sg);const B2=Y.slice();gblur(B2,w,h,cl);
+ for(let i=0,j=0;j<N;i+=4,j++){const y=Y[j];let e=y-B1[j];const ae=e<0?-e:e;if(ae<2)e*=ae/2;let dl=a1*e+a2*(y-B2[j]);if(dl>45)dl=45;else if(dl<-45)dl=-45;d[i]+=dl;d[i+1]+=dl;d[i+2]+=dl}}
+function upTo(img,sx,sy,sw,sh,tw,th2){const mk=(a,b)=>{const c=document.createElement("canvas");c.width=Math.max(1,a);c.height=Math.max(1,b);const q=c.getContext("2d");q.imageSmoothingEnabled=true;q.imageSmoothingQuality="high";return c};
+ let cw=Math.max(1,Math.round(sw)),ch=Math.max(1,Math.round(sh));
+ if(tw<=cw*1.3){const c=mk(tw,th2);c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,tw,th2);return c}
+ let cur=mk(cw,ch);cur.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,cw,ch);
+ while(cw<tw){const nw=Math.min(tw,Math.round(cw*1.6)),nh=Math.min(th2,Math.round(ch*1.6)),nx=mk(nw,nh);nx.getContext("2d").drawImage(cur,0,0,cw,ch,0,0,nw,nh);
+  if(nw*nh<=3e6){const q=nx.getContext("2d"),dd=q.getImageData(0,0,nw,nh);sharp(dd,nw,nh,.5,1.2,.35);q.putImageData(dd,0,0)}cur=nx;cw=nw;ch=nh}
+ if(cw!==tw||ch!==th2){const f=mk(tw,th2);f.getContext("2d").drawImage(cur,0,0,cw,ch,0,0,tw,th2);return f}return cur}
 function th(p){if(!S.enh)return p.th;if(p.ek!==S.k){const c=document.createElement("canvas");c.width=p.th.width;c.height=p.th.height;const q=c.getContext("2d");q.drawImage(p.th,0,0);const d=q.getImageData(0,0,c.width,c.height);enh(d,S.k);sharp(d,c.width,c.height,S.k);q.putImageData(d,0,0);p.et=c;p.ek=S.k}return p.et}
 function heart(x,s){x.beginPath();x.moveTo(0,s*.38);x.bezierCurveTo(-s*.62,-.02*s,-s*.38,-s*.5,0,-s*.2);x.bezierCurveTo(s*.38,-s*.5,s*.62,-.02*s,0,s*.38);x.closePath()}
 function bird(x,cx,cy,a){x.beginPath();x.moveTo(cx-a,cy);x.quadraticCurveTo(cx-a/2,cy-a*.7,cx,cy);x.quadraticCurveTo(cx+a/2,cy-a*.7,cx+a,cy);x.quadraticCurveTo(cx+a/2,cy-a*.15,cx,cy+a*.3);x.quadraticCurveTo(cx-a/2,cy-a*.15,cx-a,cy);x.fill()}
@@ -1004,7 +1020,7 @@ function dPhoto(x,o,s,img,full){const w=o.w,h=o.h,f=o.fw,rd=o.rad;
  if(!img){x.fillStyle="rgba(128,128,128,.28)";x.fillRect(-w/2,-h/2,w,h);if(!full){x.fillStyle="rgba(128,128,128,.9)";x.font="600 80px Cairo,sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="ltr";x.fillText("+",0,0)}}
  else{if(o.ir)img=rotI(img,o.ir);const cr=o.crop,iw=img.width,ih=img.height,bx=cr?cr.x*iw:0,by=cr?cr.y*ih:0,bw=cr?cr.w*iw:iw,bh=cr?cr.h*ih:ih,k=Math.max(w/bw,h/bh),sw=w/k/(o.iz||1),sh=h/k/(o.iz||1),sx=bx+(bw-sw)/2*(1+(o.ix||0)),sy=by+(bh-sh)/2*(1+(o.iy||0));if(o.fl||o.fv)x.scale(o.fl?-1:1,o.fv?-1:1);
   x.filter=fil(o,s);
-  if(full&&S.enh){const t=document.createElement("canvas");t.width=Math.max(1,Math.round(w*s));t.height=Math.max(1,Math.round(h*s));const q=t.getContext("2d");q.drawImage(img,sx,sy,sw,sh,0,0,t.width,t.height);const d=q.getImageData(0,0,t.width,t.height);enh(d,S.k);sharp(d,t.width,t.height,S.k);q.putImageData(d,0,0);x.drawImage(t,-w/2,-h/2,w,h)}
+  if(full&&S.enh){try{const tw=Math.max(1,Math.round(w*s)),tg=Math.max(1,Math.round(h*s)),t=upTo(img,sx,sy,sw,sh,tw,tg),q=t.getContext("2d"),up=Math.max(1,tw/Math.max(1,sw)),d=q.getImageData(0,0,tw,tg);enh(d,S.k);sharp(d,tw,tg,S.k,up);q.putImageData(d,0,0);x.drawImage(t,-w/2,-h/2,w,h)}catch(_){x.drawImage(img,sx,sy,sw,sh,-w/2,-h/2,w,h)}}
   else x.drawImage(img,sx,sy,sw,sh,-w/2,-h/2,w,h);
   if(o.vg){x.filter="none";const v=x.createRadialGradient(0,0,Math.min(w,h)*.3,0,0,Math.hypot(w,h)/2);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.65)");x.fillStyle=v;x.fillRect(-w/2,-h/2,w,h)}}
  x.restore()}
@@ -1878,8 +1894,9 @@ async function buildVec(fmt){
  if(fmt=="dxf")return{blob:new Blob([agToDXF(P)],{type:"application/octet-stream"}),name:name+".dxf"};
  if(fmt=="plt")return{blob:new Blob([agToPLT(P)],{type:"application/octet-stream"}),name:name+".plt"};
  if(fmt=="svg")return{blob:new Blob([agToSVG(P,e.w*10,e.h*10,true)],{type:"image/svg+xml"}),name:name+".svg"};
+ if(fmt=="ai")return{blob:new Blob([agToAI(P,e.w*10,e.h*10,true,name)],{type:"application/postscript"}),name:name+".ai"};
  return{blob:new Blob([agToGC(P,1,600)],{type:"application/octet-stream"}),name:name+".nc"}}
-async function build(fmt){if(["plt","dxf","svg","nc"].includes(fmt))return buildVec(fmt);if(!L.some(o=>o.t!="p"||o.img)){msg("أضف صورة واحدة على الأقل.");return null}
+async function build(fmt){if(["plt","dxf","svg","ai","nc"].includes(fmt))return buildVec(fmt);if(!L.some(o=>o.t!="p"||o.img)){msg("أضف صورة واحدة على الأقل.");return null}
  const e=exd(),c=document.createElement("canvas");c.width=e.W;c.height=e.H;const x=c.getContext("2d"),s=e.W/DW;await fonts();L.forEach(o=>{o._k=""});if(S.bg&&S.bg.k=="img")S.bg._bm=await createImageBitmap(S.bg.blob);bgDraw(x,e.W,e.H,S.bg);if(S.bg&&S.bg._bm){if(S.bg._bm.close)S.bg._bm.close();S.bg._bm=null}const sv=sel;let i=0;
  for(const o of L){msg(`جارٍ التجهيز ${++i}/${L.length}…`);if(o.t=="p"){if(!o.img)continue;const bm=await createImageBitmap(o.img.blob);drawL(x,o,s,bm,true);if(bm.close)bm.close()}else drawL(x,o,s,null,true)}
  msg("جارٍ إنشاء الملف…");const jb=await new Promise(r=>c.toBlob(r,fmt=="png"?"image/png":"image/jpeg",.93));c.width=c.height=1;if(!jb){msg("تعذر إنشاء الصورة بهذا المقاس على جهازك — جرّب مقاسًا أصغر.");return null}
@@ -2550,6 +2567,29 @@ function agToSVG(P,w,h,fill){
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+agF(w)+' '+agF(h)+'" width="'+agF(w)+'mm" height="'+agF(h)+'mm">\n<path fill="'+(fill?"#000":"none")+'" fill-rule="evenodd" stroke="'+(fill?"none":"#000")+'" stroke-width="'+agF(w/400)+'" d="'+P.map(function(o){return "M"+o.p.map(function(q){return agF(q[0])+" "+agF(h-q[1]);}).join("L")+(o.closed?"Z":"");}).join(" ")+'"/>\n</svg>';
 }
 
+function agToAI(P,w,h,fill,title){
+  /* Adobe Illustrator 8.0 (.ai) — PostScript-based vector file (AI5/8 operators). Units: points (1pt = 1/72in). */
+  var k=72/25.4,W=Math.max(1,Math.ceil(w*k)),H=Math.max(1,Math.ceil(h*k));
+  var d=new Date(),p2=function(n){return (n<10?"0":"")+n;};
+  var safe=String(title||"AG Pixls").replace(/[()\\\r\n]/g,"");
+  var s="%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: Adobe Illustrator(TM) 8.0\n%%AI8_CreatorVersion: 8.0\n%%For: (AG Pixls) ()\n%%Title: ("+safe+".ai)\n%%CreationDate: ("+p2(d.getMonth()+1)+"/"+p2(d.getDate())+"/"+d.getFullYear()+") ("+p2(d.getHours())+":"+p2(d.getMinutes())+")\n"
+   +"%%BoundingBox: 0 0 "+W+" "+H+"\n%%HiResBoundingBox: 0 0 "+agF(w*k)+" "+agF(h*k)+"\n%%DocumentProcessColors: Black\n%%DocumentSuppliedResources: procset Adobe_AGM_Utils 1.0 0\n%AI5_FileFormat 4\n%AI3_ColorUsage: Color\n%AI7_ImageSettings: 0\n%%EndComments\n"
+   +"%%BeginProlog\n/_cp false def /*u{/_cp true def newpath}bind def /*U{eofill /_cp false def}bind def\n/m{moveto}bind def /l{lineto}bind def /L{lineto}bind def /c{curveto}bind def /C{curveto}bind def\n/f{closepath _cp not{fill}if}bind def /F{_cp not{fill}if}bind def /s{closepath _cp not{stroke}if}bind def /S{_cp not{stroke}if}bind def /n{closepath _cp not{newpath}if}bind def /N{_cp not{newpath}if}bind def\n"
+   +"/k{setcmykcolor}bind def /K{setcmykcolor}bind def /g{setgray}bind def /G{setgray}bind def /w{setlinewidth}bind def /j{setlinejoin}bind def /J{setlinecap}bind def /M{setmiterlimit}bind def /d{setdash}bind def /i{pop}bind def\n/O{pop}bind def /R{pop}bind def /A{pop}bind def /u{}def /U{}def /Lb{10{pop}repeat}def /Ln{pop}def /LB{}def\n%%EndProlog\n%%BeginSetup\n%%EndSetup\n"
+   +"%AI5_BeginLayer\n1 1 1 1 0 0 0 79 128 255 Lb\n(Layer 1) Ln\n0 A\n";
+  s+=fill?"0 0 0 1 k\n0 i 0 J 0 j 1 w 4 M []0 d\n":"0 0 0 1 K\n0 i 0 J 0 j "+agF(.25*k)+" w 4 M []0 d\n";
+  if(fill)s+="*u\n";
+  P.forEach(function(o){
+    var q=o.p;if(q.length<2)return;
+    s+=agF(q[0][0]*k)+" "+agF(q[0][1]*k)+" m\n";
+    for(var i=1;i<q.length;i++)s+=agF(q[i][0]*k)+" "+agF(q[i][1]*k)+" l\n";
+    s+=fill?"f\n":(o.closed?"s\n":"S\n");
+  });
+  if(fill)s+="*U\n";
+  s+="LB\n%AI5_EndLayer--\n%%PageTrailer\ngsave annotatepage grestore showpage\n%%Trailer\n%%EOF\n";
+  return s;
+}
+
 (function(){
   var file=null, fileName='image', imgObj=null, kind='img', txt='', curFmt='png';
   var drop=document.getElementById('conv2Drop'), fin=document.getElementById('conv2File'), nameEl=document.getElementById('conv2Name');
@@ -2559,7 +2599,7 @@ function agToSVG(P,w,h,fill){
   var wIn=document.getElementById('conv2W'), tIn=document.getElementById('conv2T');
   if(!fin) return;
   function setMsg(m){ if(msg) msg.textContent=m||''; }
-  function isVec(f){ return f==='dxf'||f==='nc'||f==='plt'||(f==='svg'&&trChk&&trChk.checked&&kind!=='svg'); }
+  function isVec(f){ return f==='dxf'||f==='nc'||f==='plt'||f==='ai'||(f==='svg'&&trChk&&trChk.checked&&kind!=='svg'); }
   function syncOpts(){
     if(trRow) trRow.hidden=!(curFmt==='svg'&&kind!=='svg');
     if(vecBox) vecBox.hidden=!isVec(curFmt);
@@ -2580,7 +2620,7 @@ function agToSVG(P,w,h,fill){
     im.src=url;
   });
   document.querySelectorAll('#conv2Fmts button').forEach(function(b){
-    b.addEventListener('click', function(){ curFmt=b.dataset.f; document.querySelectorAll('#conv2Fmts button').forEach(function(x){ x.classList.toggle('on', x===b); }); syncOpts(); setMsg('اخترت '+curFmt.toUpperCase()+' ✓'); });
+    b.addEventListener('click', function(){ curFmt=b.dataset.f; document.querySelectorAll('#conv2Fmts button').forEach(function(x){ x.classList.toggle('on', x===b); }); syncOpts(); setMsg(curFmt==='ai'?'اخترت AI — Adobe Illustrator 8.0 (مسارات متجهة) ✓':'اخترت '+curFmt.toUpperCase()+' ✓'); });
   });
   if(trChk) trChk.addEventListener('change', syncOpts);
   var q=document.getElementById('conv2Q'), qv=document.getElementById('conv2QVal');
@@ -2692,6 +2732,7 @@ function agToSVG(P,w,h,fill){
     var wmm=Math.max(1,+(wIn&&wIn.value)||100), N=agNorm(raw,wmm);
     if(f==='svg') return {blob:new Blob([agToSVG(N.P,N.w,N.h,kind!=='dxf')],{type:'image/svg+xml'}),name:fileName+'.svg',note:''};
     if(f==='dxf') return {blob:new Blob([agToDXF(N.P)],{type:'application/octet-stream'}),name:fileName+'.dxf',note:'المقاس '+Math.round(N.w)+'×'+Math.round(N.h)+' مم'};
+    if(f==='ai') return {blob:new Blob([agToAI(N.P,N.w,N.h,kind!=='dxf',fileName)],{type:'application/postscript'}),name:fileName+'.ai',note:'Adobe Illustrator 8.0 — مسارات متجهة، المقاس '+Math.round(N.w)+'×'+Math.round(N.h)+' مم'};
     if(f==='plt') return {blob:new Blob([agToPLT(N.P)],{type:'application/octet-stream'}),name:fileName+'.plt',note:'المقاس '+Math.round(N.w)+'×'+Math.round(N.h)+' مم'};
     return {blob:new Blob([agToGC(N.P,1,600)],{type:'application/octet-stream'}),name:fileName+'.nc',note:'المقاس '+Math.round(N.w)+'×'+Math.round(N.h)+' مم'};
   }
@@ -3330,5 +3371,55 @@ window.__cpZip=zipBlob;
 })();
 </script>
 <script>window.addEventListener("load",function(){setTimeout(function(){var h=(location.hash||"").slice(1);if(!/^[a-z]+$/.test(h))return;var a=document.querySelector('nav a[data-v="'+h+'"]');if(a)a.click();},50)});</script>
+
+<style id="agArCss">
+.paAr{display:none}
+@media (hover:hover) and (pointer:fine){
+ .paAr{display:grid;position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#f2b01e;color:#111;font-size:22px;line-height:1;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45);padding:0 0 3px}
+ .paAr.l{left:2px}.paAr.r{right:2px}
+ .paAr.bar{position:fixed;top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:none;z-index:56}
+ .paAr.bar.l{left:8px}.paAr.bar.r{right:8px}
+ .paAr[hidden]{display:none}
+ .paRowW{position:relative}
+ .paRowW .paRow{padding-left:42px;padding-right:42px}
+}
+#collage[hidden] .paAr{display:none}
+</style>
+<script id="agArJs">
+(function(){
+ var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)');
+ function isFine(){return !!(fine&&fine.matches)}
+ function rtl(el){return getComputedStyle(el).direction==='rtl'}
+ function rem(el){var m=el.scrollWidth-el.clientWidth,s=el.scrollLeft;return rtl(el)?{l:m+s,r:-s}:{l:s,r:m-s}}
+ function mkBtn(side,txt,label,cls){var b=document.createElement('button');b.type='button';b.className='paAr '+side+(cls?' '+cls:'');b.textContent=txt;b.setAttribute('aria-label',label);b.hidden=true;return b}
+ function wire(el,L,R){
+  function upd(){var m=rem(el);L.hidden=!(m.l>2);R.hidden=!(m.r>2)}
+  function step(dir){return dir*Math.max(160,el.clientWidth*.7)}
+  L.onclick=function(){el.scrollBy({left:step(-1),behavior:'smooth'})};
+  R.onclick=function(){el.scrollBy({left:step(1),behavior:'smooth'})};
+  el.addEventListener('scroll',upd,{passive:true});
+  el.addEventListener('wheel',function(e){
+   if(!isFine()||el.scrollWidth<=el.clientWidth+2||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+   el.scrollBy({left:rtl(el)?-e.deltaY:e.deltaY});e.preventDefault()},{passive:false});
+  if(window.ResizeObserver)new ResizeObserver(upd).observe(el);
+  if(window.MutationObserver)new MutationObserver(function(){setTimeout(upd,0)}).observe(el,{childList:true,subtree:true});
+  window.addEventListener('resize',upd);
+  setTimeout(upd,60);setTimeout(upd,500);return upd}
+ function wrapRows(sub){
+  if(!isFine())return;
+  sub.querySelectorAll('.paRow').forEach(function(row){
+   var p=row.parentNode;if(p&&p.classList&&p.classList.contains('paRowW'))return;
+   var w=document.createElement('div');w.className='paRowW';
+   var L=mkBtn('l','‹','السابق'),R=mkBtn('r','›','التالي');
+   p.insertBefore(w,row);w.appendChild(L);w.appendChild(row);w.appendChild(R);wire(row,L,R)})}
+ function boot(){
+  var bar=document.getElementById('paBar'),host=document.getElementById('collage'),sub=document.getElementById('paSub');
+  if(!bar||!host||!sub)return false;
+  if(!bar.dataset.ar){bar.dataset.ar='1';var L=mkBtn('l','‹','السابق','bar'),R=mkBtn('r','›','التالي','bar');host.appendChild(L);host.appendChild(R);wire(bar,L,R)}
+  if(!sub.dataset.ar){sub.dataset.ar='1';new MutationObserver(function(){wrapRows(sub)}).observe(sub,{childList:true,subtree:true});wrapRows(sub)}
+  return true}
+ var tries=0,iv=setInterval(function(){if(boot()||++tries>60)clearInterval(iv)},250);
+})();
+</script>
 </body>
 </html>
