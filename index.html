@@ -627,7 +627,7 @@ html[dir=ltr] .conv2,html[dir=ltr] #agTx{direction:ltr}
     <section><h4>٥ · ملصقات وزخارف</h4><input id="stkq" type="search" placeholder="🔍 ابحث عن ملصق بالاسم" autocomplete="off" style="width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:15px"><div class="stk" id="stk"></div></section>
     <section><h4>٦ · التحسين والتصدير</h4>
       <button class="btn s w" id="cenh">✨ تحسين الصور تلقائيًا</button>
-      <label class="inl" id="kw" hidden>القوة <input type="range" id="ck" min="10" max="100" value="75"></label>
+      <label class="inl" id="kw" hidden>القوة <input type="range" id="ck" min="10" max="100" value="50"></label>
       <div style="font-weight:700;margin-top:10px">📤 صيغة تصدير المشروع</div><div class="export-chips" id="exportFmtChips"><button data-f="jpg" class="on">JPG</button><button data-f="png">PNG</button><button data-f="webp">WEBP</button><button data-f="pdf">PDF</button><button data-f="svg">SVG</button><button data-f="dxf">DXF</button><button data-f="nc">CNC</button><button data-f="plt">PLT</button><button data-f="ai">AI</button></div><label class="inl">الصيغة <select id="cfmt"><option value="jpg">JPG (حجم أصغر)</option><option value="png">PNG (جودة كاملة)</option><option value="pdf">PDF (للطباعة بالمقاس الحقيقي)</option><option value="plt">PLT (نصوص للقص)</option><option value="dxf">DXF (نصوص للقص)</option><option value="svg">SVG (نصوص مسارات)</option><option value="ai">AI — Adobe Illustrator 8.0 (نصوص مسارات)</option><option value="nc">CNC (نصوص)</option></select></label>
       <div id="cinfo2" style="font-size:12px;color:var(--mut)"></div>
       <button class="btn w" id="cdl">⬇ تحميل الكولاج</button><button class="btn s w" id="csh">↗ مشاركة</button>
@@ -949,12 +949,12 @@ const OC={"عيد ميلاد":["كل عام وأنت بخير يا أغلى ال
 const STK=["💗","🩷","🤍","🖤","❤️","🌸","🌺","🌷","🌼","✨","⭐","🦋","🕊️","🍃","🌿","💍","🎂","🎓","🌙","☁️","👑","🎀","🕌","☪️"];
 const VEC=[["🐦 سرب طيور","v:birds"],["💖 قلب مرسوم","v:heart"],["✦ لمعة ذهبية","v:spark"]];
 const FC=[["أبيض","#ffffff"],["وردي","#f4b6c2"],["أزرق","#5b8aa6"],["بيج","#e9dcc9"],["أسود","#111111"],["بدون",null]];
-const S={sz:1,land:false,bg:"#ffffff",lay:"grid",enh:false,k:.75,ts:"kraft",tf:"Amiri"};
+const S={sz:1,land:false,bg:"#ffffff",lay:"grid",enh:false,k:.5,ts:"kraft",tf:"Amiri"};
 const FR={c:"#ffffff",w:10,rad:6,sh:true};
 let L=[],sel=null,hist=[],DW=1000,DH=1333,ps=1,mode=null,g0=null,dirty=false,uid=1,bgK="",bgC=null,phMode="add",raf=0,pickL=null,edge=null;
 const ptr=new Map(),cptr=new Map(),cv=$("ccv"),CIMG={};let vz={z:1,tx:0,ty:0},vg=null;
-function setView(z,tx,ty){z=Math.min(8,Math.max(.4,z));const W=cv.offsetWidth,Hh=cv.offsetHeight;tx=Math.min(W*.8,Math.max(W*(.2-z),tx));ty=Math.min(Hh*.8,Math.max(Hh*(.2-z),ty));
- vz={z,tx,ty};cv.style.transformOrigin="0 0";cv.style.transform=z==1&&!tx&&!ty?"":`translate(${tx}px,${ty}px) scale(${z})`;const b=$("tView");if(b)b.hidden=z<=1.001;requestAnimationFrame(drawH)}
+function setView(z,tx,ty){z=Math.min(8,Math.max(.25,z));const W=cv.offsetWidth,Hh=cv.offsetHeight;tx=Math.min(W*.8,Math.max(W*(.2-z),tx));ty=Math.min(Hh*.8,Math.max(Hh*(.2-z),ty));
+ vz={z,tx,ty};cv.style.transformOrigin="0 0";cv.style.transform=z==1&&!tx&&!ty?"":`translate(${tx}px,${ty}px) scale(${z})`;const b=$("tView");if(b)b.hidden=z<=1.001;const zl=document.getElementById("agZl");if(zl)zl.textContent=Math.round(z*100)+"%";requestAnimationFrame(drawH)}
 for(let i=1;i<=30;i++){const o=document.createElement("option");o.value=i;o.textContent=i+" صورة";$("cn").append(o)}
 const msg=t=>{$("cmsg2").textContent=t;$("ctoast").textContent=t};
 function chips(el,arr,on,fn){el.textContent="";arr.forEach((t,i)=>{const b=document.createElement("button");b.className="chip"+(on(i)?" on":"");b.textContent=t;b.onclick=()=>fn(i);el.append(b)})}
@@ -987,9 +987,9 @@ function fitTx(o,max){const w=tm(o)[0];if(w>max){o.size=Math.max(14,Math.floor(o
 function txAx(o){const w=tm(o)[0],p=o.size*.65,a=txAl(o);return a=="right"?w/2-p:a=="left"?-w/2+p:0}
 function box(o){return o.t=="p"?[o.w+2*o.fw,o.h+2*o.fw]:o.t=="s"?[o.size,(o.ch&&o.ch.slice(0,4)=="img:"&&CIMG[o.ch.slice(4)])?o.size*CIMG[o.ch.slice(4)].ar:o.size]:tm(o)}
 function enh(id,k){const d=id.data,n=d.length/4,h=new Uint32Array(256);for(let i=0;i<d.length;i+=4)h[(d[i]*.3+d[i+1]*.59+d[i+2]*.11)|0]++;
- let lo=0,hi=255,c=0;for(;lo<255;lo++){c+=h[lo];if(c>n*.005)break}c=0;for(;hi>0;hi--){c+=h[hi];if(c>n*.005)break}
- const kk=Math.min(1,k*1.1),sc=255/Math.max(70,hi-lo),sat=1+.2*k,T=new Uint8Array(256);
- for(let v=0;v<256;v++){let t=Math.min(1,Math.max(0,(v-lo)*sc/255));t=Math.pow(t,1-.06*k);const sm=t*t*(3-2*t);t=t*(1-.25*k)+sm*.25*k;T[v]=Math.round((v/255*(1-kk)+t*kk)*255)}
+ let lo=0,hi=255,c=0;for(;lo<255;lo++){c+=h[lo];if(c>n*.003)break}c=0;for(;hi>0;hi--){c+=h[hi];if(c>n*.001)break}
+ const rg=Math.max(hi-lo,1),sc=Math.min(1.35,255/Math.max(150,rg)),lf=Math.min(1,k*1.2),sat=1+.14*k,T=new Uint8Array(256);
+ for(let v=0;v<256;v++){let t=Math.min(1,Math.max(0,(v-lo*lf)*sc/255));const sm=t*t*(3-2*t);t=t*(1-.14*k)+sm*.14*k;T[v]=Math.round((v/255*(1-.7*k)+t*.7*k)*255)}
  for(let i=0;i<d.length;i+=4){const r=T[d[i]],g=T[d[i+1]],b=T[d[i+2]],y=r*.3+g*.59+b*.11;d[i]=y+(r-y)*sat;d[i+1]=y+(g-y)*sat;d[i+2]=y+(b-y)*sat}}
 function bxH(a,o,w,h,r){const inv=1/(2*r+1);for(let y=0;y<h;y++){const b=y*w;let s=0;for(let x=-r;x<=r;x++)s+=a[b+(x<0?0:x>=w?w-1:x)];for(let x=0;x<w;x++){o[b+x]=(s*inv+.5)|0;s+=a[b+(x+r+1>=w?w-1:x+r+1)]-a[b+(x-r<0?0:x-r)]}}}
 function bxV(a,o,w,h,r){const inv=1/(2*r+1),col=new Int32Array(w);for(let y=-r;y<=r;y++){const b=(y<0?0:y>=h?h-1:y)*w;for(let x=0;x<w;x++)col[x]+=a[b+x]}
@@ -997,9 +997,9 @@ function bxV(a,o,w,h,r){const inv=1/(2*r+1),col=new Int32Array(w);for(let y=-r;y
 function gblur(p,w,h,r){const t=new Uint8Array(p.length),q=Math.max(1,Math.round(r));for(let i=0;i<3;i++){bxH(p,t,w,h,q);bxV(t,p,w,h,q)}}
 function sharp(id,w,h,k,up,mul){up=up||1.5;mul=mul||1;const d=id.data,N=w*h,Y=new Uint8Array(N);
  for(let i=0,j=0;j<N;i+=4,j++)Y[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;
- const sg=Math.min(7,Math.max(1,.55*up)),cl=Math.min(50,Math.max(8,Math.min(w,h)/40)),a1=(.5+1.1*k)*mul,a2=.35*k*mul;
+ const sg=Math.min(5,Math.max(.8,.45*up)),cl=Math.min(40,Math.max(10,Math.min(w,h)/30)),a1=(.3+.9*k)*mul,a2=.15*k*mul;
  const B1=Y.slice();gblur(B1,w,h,sg);const B2=Y.slice();gblur(B2,w,h,cl);
- for(let i=0,j=0;j<N;i+=4,j++){const y=Y[j];let e=y-B1[j];const ae=e<0?-e:e;if(ae<2)e*=ae/2;let dl=a1*e+a2*(y-B2[j]);if(dl>45)dl=45;else if(dl<-45)dl=-45;d[i]+=dl;d[i+1]+=dl;d[i+2]+=dl}}
+ for(let i=0,j=0;j<N;i+=4,j++){const y=Y[j];let e=y-B1[j];const ae=e<0?-e:e;if(ae<3)e*=ae/3;const yy=(y-128)/128,mm=1-yy*yy*.75;let dl=(a1*e+a2*(y-B2[j]))*mm;if(dl>28)dl=28;else if(dl<-28)dl=-28;d[i]+=dl;d[i+1]+=dl;d[i+2]+=dl}}
 function upTo(img,sx,sy,sw,sh,tw,th2){const mk=(a,b)=>{const c=document.createElement("canvas");c.width=Math.max(1,a);c.height=Math.max(1,b);const q=c.getContext("2d");q.imageSmoothingEnabled=true;q.imageSmoothingQuality="high";return c};
  let cw=Math.max(1,Math.round(sw)),ch=Math.max(1,Math.round(sh));
  if(tw<=cw*1.3){const c=mk(tw,th2);c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,tw,th2);return c}
@@ -1163,16 +1163,17 @@ wk.onpointerup=wk.onpointercancel=e=>{if(!cptr.delete(e.pointerId))return;
   else if(!G.h){sel=hit(G.p);if(sel&&sel.t=="p"&&!sel.img){pickL=sel;$("cone").click()}}ui();draw()}
  if(!cptr.size){G=null;clr();ui2();draw()}else if(G)G.m="done"};
 $("tView").onclick=()=>setView(1,0,0);cv.addEventListener("gesturestart",e=>e.preventDefault());
-$("cvw").addEventListener("wheel",e=>{e.preventDefault();setTimeout(bar);const u=e.deltaMode==1?16:1,dx=e.deltaX*u,dy=e.deltaY*u;
- if(e.ctrlKey||e.metaKey){const r=cv.getBoundingClientRect(),lx=r.left-vz.tx,ly=r.top-vz.ty,z0=vz.z,z=Math.min(8,Math.max(.4,z0*(dy<0?1.15:1/1.15))),cx=(e.clientX-lx-vz.tx)/z0,cy=(e.clientY-ly-vz.ty)/z0;setView(z,e.clientX-lx-z*cx,e.clientY-ly-z*cy)}
+$("cvw").addEventListener("wheel",e=>{e.preventDefault();setTimeout(bar);const u=e.deltaMode==1?16:1,dx=e.deltaX*u,dy=e.deltaY*u,r=cv.getBoundingClientRect(),inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+ /* على التصميم نفسه أو مع Ctrl (وpinch التاتش‌باد): تكبير/تصغير عند مكان الماوس — برّه التصميم: تحريك */
+ if(inside||e.ctrlKey||e.metaKey){const k=e.ctrlKey&&Math.abs(dy)<40?.012:.0018,z0=vz.z,z=Math.min(8,Math.max(.25,z0*Math.exp(-dy*k))),lx=r.left-vz.tx,ly=r.top-vz.ty,cx=(e.clientX-lx-vz.tx)/z0,cy=(e.clientY-ly-vz.ty)/z0;setView(z,e.clientX-lx-z*cx,e.clientY-ly-z*cy)}
  else if(e.shiftKey)setView(vz.z,vz.tx-(dx||dy),vz.ty);
  else setView(vz.z,vz.tx-dx,vz.ty-dy)},{passive:false});
-(()=>{const n=document.createElement("div");n.id="agNav";n.setAttribute("aria-label","تحريك مساحة العمل");
- n.innerHTML='<button type="button" data-a="up" title="لفوق">▲</button><div><button type="button" data-a="left" title="لليسار">◀</button><button type="button" data-a="fit" title="ملاءمة الشاشة">⛶</button><button type="button" data-a="right" title="لليمين">▶</button></div><button type="button" data-a="down" title="لتحت">▼</button><div><button type="button" data-a="out" title="تصغير">−</button><button type="button" data-a="in" title="تكبير">＋</button></div>';
+wk.addEventListener("dblclick",e=>{const r=cv.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){setView(1,0,0);setTimeout(bar)}});
+(()=>{const n=document.createElement("div");n.id="agNav";n.setAttribute("aria-label","التكبير والتصغير");
+ n.innerHTML='<button type="button" data-a="out" title="تصغير">−</button><button type="button" data-a="fit" class="pc" id="agZl" title="الرجوع لحجم الشاشة">100%</button><button type="button" data-a="in" title="تكبير">＋</button>';
  $("collage").append(n);
- n.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const a=b.dataset.a,st=Math.max(90,cv.offsetHeight*.25),r=wk.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  if(a=="up")setView(vz.z,vz.tx,vz.ty+st);else if(a=="down")setView(vz.z,vz.tx,vz.ty-st);else if(a=="left")setView(vz.z,vz.tx+st,vz.ty);else if(a=="right")setView(vz.z,vz.tx-st,vz.ty);
-  else if(a=="fit")setView(1,0,0);else if(a=="in")zoomAt(vz.z*1.25,cx,cy);else if(a=="out")zoomAt(vz.z/1.25,cx,cy);setTimeout(bar)}})();
+ n.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const a=b.dataset.a,r=wk.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(a=="fit")setView(1,0,0);else if(a=="in")zoomAt(vz.z*1.25,cx,cy);else if(a=="out")zoomAt(vz.z/1.25,cx,cy);setTimeout(bar)}})();
 (()=>{let mp=null;wk.addEventListener("pointerdown",e=>{if(e.button!==1)return;e.preventDefault();e.stopPropagation();mp={x:e.clientX,y:e.clientY,v:{...vz}};try{wk.setPointerCapture(e.pointerId)}catch(_){}wk.style.cursor="grabbing"},true);
  wk.addEventListener("pointermove",e=>{if(!mp)return;setView(vz.z,mp.v.tx+e.clientX-mp.x,mp.v.ty+e.clientY-mp.y)},true);
  const end=e=>{if(!mp)return;mp=null;wk.style.cursor="";setTimeout(bar)};wk.addEventListener("pointerup",end,true);wk.addEventListener("pointercancel",end,true);
@@ -2534,6 +2535,7 @@ function agBuildPDF(jpg,W,H){
   return out;
 }
 function agRdp(p,e){if(p.length<3)return p;var a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,m=0,mi=0;for(var i=1;i<p.length-1;i++){var d=Math.abs(dy*p[i][0]-dx*p[i][1]+b[0]*a[1]-b[1]*a[0])/L;if(d>m){m=d;mi=i;}}return m>e?agRdp(p.slice(0,mi+1),e).slice(0,-1).concat(agRdp(p.slice(mi),e)):[a,b];}
+function agSmooth(p){var n=p.length;if(n<14)return p;var r=p,it,i,j,o,sx,sy,q;for(it=0;it<2;it++){o=new Array(n);for(i=0;i<n;i++){sx=0;sy=0;for(j=-2;j<=2;j++){q=r[(i+j+n)%n];sx+=q[0];sy+=q[1]}o[i]=[sx/5,sy/5]}r=o}return r}
 function agRing(p,e){e=e||.8;var h=p.length>>1;return agRdp(p.slice(0,h+1),e).slice(0,-1).concat(agRdp(p.slice(h).concat([p[0]]),e).slice(0,-1));}
 function agTrace(d,W,H,t,eps){
   var bl=function(i,j){if(i<0||j<0||i>=W||j>=H)return false;var o=(j*W+i)*4;return (d[o]*.3+d[o+1]*.59+d[o+2]*.11)<t&&d[o+3]>40;};
@@ -2549,7 +2551,7 @@ function agTrace(d,W,H,t,eps){
     while(E.get(s0).length){
       var cur=s0,pts=[];
       do{pts.push([cur%(W+1),Math.floor(cur/(W+1))]);var a=E.get(cur);cur=a.pop();}while(cur!==s0&&E.get(cur)&&E.get(cur).length);
-      if(pts.length>=4){var q=agRing(pts,eps);if(q.length>=3)R.push({p:q,closed:true});}
+      if(pts.length>=4){var q=agRing(agSmooth(pts),eps);if(q.length>=3)R.push({p:q,closed:true});}
     }
   });
   return R;
@@ -2604,6 +2606,7 @@ function agToAI(P,w,h,fill,title){
     var q=o.p;if(q.length<2)return;
     s+=agF(q[0][0]*k)+" "+agF(q[0][1]*k)+" m\n";
     for(var i=1;i<q.length;i++)s+=agF(q[i][0]*k)+" "+agF(q[i][1]*k)+" l\n";
+    if(fill||o.closed)s+=agF(q[0][0]*k)+" "+agF(q[0][1]*k)+" l\n";
     s+=fill?"f\n":(o.closed?"s\n":"S\n");
   });
   if(fill)s+="*U\n";
@@ -2648,6 +2651,7 @@ function agToAI(P,w,h,fill,title){
   if(q) q.addEventListener('input', function(){ if(qv) qv.textContent=q.value+'%'; });
 
   function downloadBlob(blob, fname){
+    if(window.agSaveFile){window.agSaveFile(fname,blob);return;}
     var url=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=url; a.download=fname; a.rel='noopener'; a.style.display='none';
     document.body.appendChild(a); a.click();
@@ -3082,7 +3086,7 @@ const msg=t=>{$("cpMsg").textContent=t||""};
 const webpOK=(()=>{try{return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp")==0}catch(_){return false}})();
 const EXT={"image/jpeg":"jpg","image/webp":"webp","image/png":"png","image/avif":"avif","image/bmp":"bmp"};
 function base(n){return n.replace(/\.[^.]+$/,"")||"image"}
-function save(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function save(blob,name){if(window.agSaveFile){window.agSaveFile(name,blob);return}const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function outName(it){const r=it.res;return base(it.file.name)+"-compressed."+(EXT[r.type]||"jpg")}
 function hasAlpha(bm){const m=Math.min(1,256/Math.max(bm.width,bm.height)),w=Math.max(1,Math.round(bm.width*m)),h=Math.max(1,Math.round(bm.height*m)),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(bm,0,0,w,h);const d=x.getImageData(0,0,w,h).data;for(let i=3;i<d.length;i+=4)if(d[i]<250)return true;return false}
 async function decode(f){try{return await createImageBitmap(f,{imageOrientation:"from-image"})}catch(_){return await new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("dec"))};im.src=u})}}
@@ -3445,12 +3449,61 @@ window.__cpZip=zipBlob;
 <style id="agNavCss">
 #agNav{display:none}
 @media (hover:hover) and (pointer:fine){
- #agNav{display:flex;flex-direction:column;align-items:center;gap:4px;position:fixed;left:10px;bottom:calc(var(--pa,80px) + 14px);z-index:30}
- #agNav div{display:flex;gap:4px}
- #agNav button{width:36px;height:36px;border:0;border-radius:10px;background:var(--chip);color:var(--fg);font-size:15px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+ #agNav{direction:ltr;display:flex;align-items:center;gap:2px;position:fixed;left:10px;bottom:calc(var(--pa,80px) + 14px);z-index:30;background:var(--chip);padding:3px;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.3)}
+ #agNav button{height:34px;min-width:34px;border:0;border-radius:9px;background:transparent;color:var(--fg);font-size:18px;line-height:1;cursor:pointer;padding:0 6px}
  #agNav button:hover{background:#f2b01e;color:#111}
+ #agNav .pc{font-size:13px;min-width:54px;font-weight:700;font-variant-numeric:tabular-nums}
 }
 #collage[hidden] #agNav{display:none!important}
 </style>
+
+<style id="agFoldCss">
+.agFold{margin-top:10px;padding:10px 12px;border:1px dashed var(--line,#c9c2b5);border-radius:12px;background:var(--chip,#eee);color:var(--fg,#111);font-size:13px;line-height:1.7}
+.agFold b{font-weight:700}.agFold .st{color:var(--mut,#777);display:block;margin:2px 0 6px}
+.agFold button{font:inherit;font-size:13px;padding:6px 12px;margin:2px 0 0 6px;border:0;border-radius:9px;background:#f2b01e;color:#111;cursor:pointer;font-weight:700}
+.agFold button.off{background:transparent;color:inherit;border:1px solid var(--line,#c9c2b5)}
+#agToast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);max-width:92vw;padding:10px 16px;border-radius:12px;background:#111;color:#fff;font-size:14px;z-index:99999;box-shadow:0 4px 18px rgba(0,0,0,.4);display:none;text-align:center}
+</style>
+<script id="agFoldJs">
+(function(){
+ var KEY='agFolderOn',DBN='agpix-fs',ST='h',HK='dir',sup=typeof window.showDirectoryPicker==='function',rootH=null,boxes=[];
+ function on(){try{return localStorage.getItem(KEY)==='1'}catch(_){return false}}
+ function setOn(v){try{localStorage.setItem(KEY,v?'1':'0')}catch(_){}}
+ function idb(){return new Promise(function(res,rej){var r=indexedDB.open(DBN,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST)};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+ function getH(){return idb().then(function(d){return new Promise(function(res){var q=d.transaction(ST).objectStore(ST).get(HK);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
+ function putH(h){return idb().then(function(d){return new Promise(function(res){var t=d.transaction(ST,'readwrite');t.objectStore(ST).put(h,HK);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
+ function toast(t){var e=document.getElementById('agToast');if(!e){e=document.createElement('div');e.id='agToast';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},4200)}
+ function anchor(name,blob){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},60000)}
+ async function perm(h,ask){try{var o={mode:'readwrite'};if((await h.queryPermission(o))==='granted')return true;if(ask&&(await h.requestPermission(o))==='granted')return true}catch(_){}return false}
+ async function uniq(dir,name){var dot=name.lastIndexOf('.'),b=dot>0?name.slice(0,dot):name,x=dot>0?name.slice(dot):'',n=name,i=1;
+  while(i<200){try{await dir.getFileHandle(n);i++;n=b+' ('+i+')'+x}catch(_){return n}}return n}
+ async function saveFile(name,blob){
+  if(sup&&on()){
+   try{if(!rootH)rootH=await getH();
+    if(rootH&&await perm(rootH,true)){var nm=await uniq(rootH,name),fh=await rootH.getFileHandle(nm,{create:true}),w=await fh.createWritable();await w.write(blob);await w.close();toast('تم الحفظ في مجلد «'+rootH.name+'» ✓  '+nm);return true}
+    toast('محتاج إذن للمجلد — اضغط «اختيار المجلد» مرة تانية. اتحمّل الملف في التنزيلات.')}
+   catch(e){toast('تعذّر الحفظ في المجلد — اتحمّل الملف في التنزيلات.')}
+  }
+  anchor(name,blob);return false}
+ window.agSaveFile=saveFile;window.__dl=function(n,b){saveFile(n,b)};
+ async function choose(){
+  try{var h=await window.showDirectoryPicker({id:'agpix',mode:'readwrite',startIn:'documents'});rootH=h;await putH(h);setOn(true);toast('تم اختيار المجلد «'+h.name+'» ✓ — التصدير الجاي هيتحفظ فيه')}catch(e){}
+  refresh()}
+ function stop(){setOn(false);refresh();toast('رجعنا للتحميل العادي (التنزيلات).')}
+ function refresh(){boxes.forEach(function(b){var st=b.querySelector('.st'),bc=b.querySelector('.go'),bo=b.querySelector('.off');
+  if(!sup){st.textContent='المتصفح ده (غالبًا موبايل) مش بيسمح باختيار مجلد — الملفات بتتحفظ في «التنزيلات» باسم agpix-… . على الكمبيوتر (Chrome / Edge) الخاصية دي شغالة.';bc.style.display='none';bo.style.display='none';return}
+  if(on()&&rootH){st.textContent='الملفات بتتحفظ مباشرة في المجلد: «'+rootH.name+'»';bc.textContent='تغيير المجلد';bo.style.display=''}
+  else{st.textContent='دلوقتي الملفات بتتحمّل في «التنزيلات». اعمل مجلد جديد اسمه AG Pixls واختاره مرة واحدة.';bc.textContent='📁 اختيار مجلد الحفظ';bo.style.display='none'}})}
+ function mount(sel){var h=document.querySelector(sel);if(!h)return;var b=document.createElement('div');b.className='agFold';
+  b.innerHTML='<b>💾 مكان حفظ التصاميم</b><span class="st"></span><button type="button" class="go"></button><button type="button" class="off">إيقاف (رجوع للتنزيلات)</button>';
+  b.querySelector('.go').onclick=choose;b.querySelector('.off').onclick=stop;h.insertAdjacentElement('afterend',b);boxes.push(b)}
+ mount('#exportFmtChips');mount('#conv2Fmts');
+ getH().then(function(h){rootH=h;refresh()});refresh();
+ /* اطلب الإذن وقت الضغط على زرار التصدير (لازم يكون من ضغطة مستخدم) */
+ document.addEventListener('click',function(ev){if(!sup||!on()||!rootH)return;var t=ev.target.closest&&ev.target.closest('button,a');if(!t)return;
+  if(!(t.id==='cdl'||t.id==='conv2Dl'||/تصدير|تحميل|تنزيل|حفظ/.test(t.textContent||'')))return;
+  try{rootH.queryPermission({mode:'readwrite'}).then(function(p){if(p!=='granted')rootH.requestPermission({mode:'readwrite'})})}catch(_){}},true);
+})();
+</script>
 </body>
 </html>
